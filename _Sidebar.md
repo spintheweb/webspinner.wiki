@@ -1,0 +1,6 @@
+* [Introduction](https://github.com/spintheweb/spintheweb/wiki)
+* [Structure](https://github.com/spintheweb/spintheweb/wiki/Structure)
+* [Contents](https://github.com/spintheweb/spintheweb/wiki/Contents)
+* [Security](https://github.com/spintheweb/spintheweb/wiki/Security)
+* [Development](https://github.com/spintheweb/spintheweb/wiki/Planning)
+* [STW Studio](https://github.com/spintheweb/spintheweb/wiki/STW-Studio)
