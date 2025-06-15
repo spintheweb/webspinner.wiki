@@ -1,0 +1,172 @@
+# WBLL (Webbase Layout Language)
+
+The Webbase Markup Language (WBML) defines the high-level concept of *content*—a table, a form, or a calendar—used throughout a site. The Webbase Layout Language (WBLL), on the other hand, describes in detail the internal structure and behavior of these content elements. In summary, WBML specifies what type of content is present (e.g., a table), while WBLL defines how that content is rendered and behaves.
+
+Contents retrieve structured data from various data sources. The associated WBLL then defines how this data is laid out and displayed to users, specifying the presentation and interactive features of the content.
+
+For example, given a content of type table, WBLL specifies:
+- The names of the columns
+- Column styles and formatting
+- Whether the table is editable, searchable, filterable, or orderable
+- Pagination options
+- Messages to display when the table has no rows
+- The table caption, header, footer, if it is collapsible
+
+WBLL provides fine-grained control over the presentation and interactivity of contents. In the following sections, we will dive deeper into its syntax, features, and practical usage.
+
+## Example: A table content
+
+Let's suppose our example content requests data from a relational DB by issuing a `SELECT fCode, fDescription, fPrice, fImageURL FROM tProducts { WHERE [fDescription like '%@txt%'] }`&mdash;`@txt` will be replaced with the querystring variable `txt`.
+
+|fCode|fDescription|fPrice|fImageURL|
+|---|---|---|---|
+|A001|Rubber duck|8.5|/media/products/A001.png|
+|A002|Teddy bear|13|/media/products/A002.png|
+|A003|Barbie doll|23|/media/products/A003.png|
+
+Let's apply the following WBLL: 
+
+```
+\s('caption="Products" header="This is a list of products" rows="20" nodata="The list is empty" ')
+l('Code')a('/product')p('code;@@fCode')f
+l('Description')f
+l('Price')\a('style="text-align:right"')f('€ #,##0.00')
+l('Image')i\a('height="2rem"')
+```
+
+## Products
+This is a list of products
+|Code|Description|Price||
+|---|---|---:|---|
+|[A001](/product?code=A001)|Rubber duck|€ 8.50|<img src="/media/products/A001.png" height="2rem">|
+|[A002](/product?code=A002)|Teddy bear|€ 13.00|<img src="/media/products/A002.png" height="2rem">|
+|[A003](/product?code=A003)|Barbie doll|€ 23.00|<img src="/media/products/A003.png" height="2rem">|
+
+
+### How this WBLL works
+
+This WBLL snippet defines the layout and behavior of a table displaying product data. Here’s what each directive does:
+
+- **\s('caption="Products" header="This is a list of products" rows="20" nodata="The list is empty" ')**  
+  Sets table-level options:
+  - `caption="Products"`: Adds a caption above the table.
+  - `header="This is a list of products"`: Adds a header above the table.
+  - `rows="20"`: Enables pagination, showing 20 rows per page.
+  - `nodata="The list is empty"`: Displays this message if there are no rows.
+
+- **l('Code')a('/product')p('code;@@fCode')f**  
+  - `l('Code')`: Defines a column labeled "Code".
+  - `a('/product')`: Makes the cell a link to `/product`.
+  - `p('code;@@fCode')`: Appends the query parameter `code` with the value of `fCode` from the data row.
+  - `f`: Fills the cell with the value of `fCode`.
+
+- **l('Description')f**  
+  - `l('Description')`: Defines a column labeled "Description".
+  - `f`: Fills the cell with the value of `fDescription`.
+
+- **l('Price')\a('style="text-align:right"')f('€ #,##0.00')**  
+  - `l('Price')`: Defines a column labeled "Price".
+  - `\a('style="text-align:right"')`: Applies right-aligned text style to this column.
+  - `f('€ #,##0.00')`: Formats the value of `fPrice` as currency with two decimals and a euro sign.
+
+- **l('Image')i\a('height="2rem"')**  
+  - `l('Image')`: Defines a column labeled "Image".
+  - `i`: Renders the value of `fImageURL` as an image.
+  - `\a('height="2rem"')`: Sets the image height to 2 rem.
+
+### Result
+
+This WBLL produces a table with four columns:
+1. **Code**: A clickable link to the product page, using the product code.
+2. **Description**: The product description.
+3. **Price**: The product price, right-aligned and formatted as currency.
+4. **Image**: A product image, displayed at a fixed height.
+
+It also adds a caption, a header, paginates the results, and shows a custom message if there are no products.
+
+---
+
+## WBLL Symbols Syntax
+
+WBLL uses a compact, function-like syntax to define how a Spin the Web content element should be rendered in HTML. Each symbol typically starts with a letter followed by parameters in parentheses. Some directives are chainable.
+
+### Common Directives
+
+- **\s(options)**  
+  Sets content-level options.  
+  Example options:  
+  - `caption`: Content caption, i.e., `<h1></h1>` 
+  - `header`: Content header text , i.e., `<header></header>`
+  - `footer`: Content footer, i.e., `<footer></footer>` 
+  - `nodata`: Message to display when there are no rows
+  - `key`: Key field in the query of the content
+  - `rows`: Number of rows per page (pagination) 
+  - `cols`: Number of columns per page (pagination) 
+
+- **l('Label')**  
+  Defines the label for a table column or field, i.e., `<th>Label</th>` or `<label>Label</label>`
+
+- **a('URL')**  
+  Makes the cell content a hyperlink to the specified URL.
+
+- **p('param;@@field')**  
+  Appends a query parameter to a link, where `param` is the parameter name and `@@field` is replaced by the value from the data row.
+
+- **f or f('format')**  
+  Fills the cell with the value of the corresponding field.  
+  If a format is provided, it formats the value (e.g., `f('€ #,##0.00')` for currency).
+
+- **i('URL')**  
+  Renders the value as an image (typically expects a URL).
+
+- **\a('attribute="value"')**  
+  Adds an HTML attribute or style to the rendered element (e.g., `\a('style="text-align:right"')`).
+
+Directives in WBLL are called **symbols** and come in two flavors:
+
+1. **Single-letter symbols** (e.g., `l`, `a`, `p`, `f`, `i`):  
+   These are the core building blocks that define the structure and behavior of content elements, such as labels, links, parameters, field values, and images.
+
+2. **Attribute symbols** (prefixed with a backslash, e.g., `\s`, `\a`, `\A`, `\n`, `\r`, `\t`):  
+   These symbols focus on setting attributes or options for the content or its elements.  
+   - `\s`: Sets content-level or table-level options (caption, header, pagination, etc.).
+   - `\a`: Adds HTML attributes or styles to the preceding symbol.
+   - `\A`: Adds HTML attributes or styles to the start of the line symbol.
+   - `\n`: Adds an end of line.
+   - `\r`: Adds a carriage return.
+   - `\t`: Adds a tab.
+
+In the following sections, we will detail each symbol, starting with attribute symbols, and provide examples of their usage.
+
+### Chaining Directives
+
+Directives can be chained to build up the behavior and appearance of each column or field. For example:
+
+```
+l('Price')\a('style="text-align:right"')f('€ #,##0.00')
+```
+This defines a "Price" column, right-aligns its content, and formats the value as currency.
+
+### Advanced Features
+
+- **Editable, Searchable, Filterable, Orderable**  
+  Table or content options can specify if columns are editable, searchable, filterable, or orderable by adding the appropriate options in the `\s()` directive.
+
+- **Collapsible Sections**  
+  Use options like `collapsible="true"` in `\s()` to make sections collapsible.
+
+- **Custom Messages**  
+  Use `nodata` and similar options to customize messages for empty states.
+
+---
+
+## Next Steps
+
+In the following sections, you can document:
+- All available WBLL directives and their parameters
+- Examples for different content types (forms, lists, charts, etc.)
+- Best practices for composing WBLL for maintainability and clarity
+
+If you have more WBLL examples or specific directives to document, please share them!
+
+

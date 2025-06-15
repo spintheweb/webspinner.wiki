@@ -1,3 +1,7 @@
+# Spin the Web Wiki
+
+This wiki documents the architecture, concepts, and usage of [keyvisions/spintheweb](https://github.com/keyvisions/spintheweb). It serves as a comprehensive guide for understanding, configuring, and extending the Spin the Web platform.
+
 ## Contents, rendered data units
 
 The Internet boils down to _accessing_ and _presenting_ data. Accessing is the act of querying data from a data source, while presenting is the act of comunicating data to a requester. Spin the Web is based on this basic concept, wrapped up in its central element, the _content_; Spin the Web addresses how contents are organized, protected, fed, rendered, and shared.
