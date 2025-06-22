@@ -1,6 +1,16 @@
-# Spin the Web Wiki
+# Welcome to the Spin the Web Wiki!
 
-This wiki documents the architecture, concepts, and usage of [keyvisions/spintheweb](https://github.com/keyvisions/spintheweb). It serves as a comprehensive guide for understanding, configuring, and extending the Spin the Web platform.
+**Spin the Web** is a framework for building data-driven, dynamic web applications. The core philosophy is centered around a powerful server-side engine, the **Webspinner**, which functions like a "server-side webbrowser." It dynamically "spins" pages and content for the client, much like a spider spins a web.
+
+The entire application is defined declaratively in a central **Webbase**. This architecture is built on three fundamental concepts:
+
+1.  **[WBML (Webbase Markup Language)](https://github.com/keyvisions/spintheweb/wiki/WBML)**: The blueprint of the application. A JSON-based structure that defines all pages, content, APIs, their relationships, and their data sources.
+
+2.  **[WBLL (Webbase Layout Language)](https://github.com/keyvisions/spintheweb/wiki/WBLL)**: The presentation language. A concise, domain-specific language (DSL) used within WBML to define the HTML structure and interactive components.
+
+3.  **[WBPL (Webbase Placeholder Language)](./WBPL-Webbase-Placeholder-Language)**: The data-binding mechanism. A simple substitution language used within WBLL to inject dynamic data into the final rendered output.
+
+The **[Webspinner Engine](./The-Webspinner-Engine)** is the runtime that brings these concepts together, interpreting client requests and spinning the appropriate response from the Webbase.
 
 ## Contents, rendered data units
 
