@@ -10,3 +10,14 @@ WBPL uses special prefixes to denote placeholders:
 -   `@placeholder`: Used for global or session-level data. For example, `@session` could be replaced by the current user's session ID.
 
 These placeholders can be used as the content of an element or as the value of an HTML attribute, as seen in `\a('alt="logo @@altezza"')`.
+
+
+ * - Placeholders are sequences matching: (@{1,3}[a-zA-Z0-9_$.]*[a-zA-Z0-9_]), e.g., @$user, @@email.to, @@@role, @_status_.
+ * - Placeholders are replaced with their values from the `placeholders` map, or "" if not found.
+ * - Use \@ to escape the @ character.
+ * - Square brackets []: If all placeholders inside are empty, remove the brackets and either the first or last word sequence adjacent to them. Brackets are always removed.
+ * - Curly brackets {}: If all placeholders inside are empty, remove the brackets and their content. Brackets are always removed.
+ * - Square brackets inside curly brackets follow the above rules.
+ * - Only innermost square brackets are processed for removal.
+ * - Placeholders inside single or double quotes double the quote character in their value.
+ * - Placeholders with ... after quoted delimiters are split by comma and quoted individually.
