@@ -160,13 +160,44 @@ This defines a "Price" column, right-aligns its content, and formats the value a
 
 ---
 
-## Next Steps
+## Planned Syntax Improvements (Future Objective)
 
-In the following sections, you can document:
-- All available WBLL directives and their parameters
-- Examples for different content types (forms, lists, charts, etc.)
-- Best practices for composing WBLL for maintainability and clarity
+A future objective for WBLL is to adopt a more JavaScript-like function syntax for all symbols and directives. This would replace the current single-quote and semicolon–separated argument style with a more familiar and readable format:
 
-If you have more WBLL examples or specific directives to document, please share them!
+- **Parentheses `()`** instead of `('...')`
+- **Comma `,` as the argument separator** instead of `;`
+- **Arguments quoted** using double `"`, single `'`, or backtick `` ` `` quotes, as in JavaScript
+
+### Example Comparison
+
+**Current Syntax:**
+```
+l('Code')a('/product')p('code;@@fCode')f
+```
+
+**Planned Syntax:**
+```
+l("Code")a("/product")p("code", "@@fCode")f
+```
+
+The planned syntax improves readability and aligns WBLL more closely with common programming language conventions, making it easier to learn and use.
+
+### Benefits
+
+- **Familiarity:** Easier for developers with JavaScript experience to read and write WBLL.
+- **Clarity:** Comma-separated arguments and standard quoting reduce ambiguity.
+- **Consistency:** Aligns with modern coding standards and makes WBLL easier to document and maintain.
+
+### Migration
+
+This change will require:
+- Updates to the WBLL parser to support the new syntax.
+- Migration tools or guides for existing WBLL layouts.
+- Transitional support for both syntaxes during migration.
+
+---
+
+> **Note:**  
+> This syntax improvement is a planned feature and not yet implemented. The current WBLL syntax remains as documented above. Watch this space for updates as the new syntax
 
 
