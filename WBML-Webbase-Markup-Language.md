@@ -20,7 +20,7 @@ A typical WBML object can contain the following properties:
 -   `dsn`: The data source name for data retrieval.
 -   `query`: A query (e.g., in JSONata) to transform the data from the DSN.
 -   `layout`: An object containing the [WBLL](./WBLL) string that defines the component's HTML structure.
--   `section`: A hint for where the component should be rendered on a page (e.g., `dialog`, `stwSidebar`).
+-   `section`: A hint for where the component should be rendered on a page (e.g., `stwShowModal`, `stwSidebar`).
 -   `visibility`: Rules defining which users can see the content.
 
 For a more detailed breakdown of the schema, see the main [WBML](./WBML) page.
