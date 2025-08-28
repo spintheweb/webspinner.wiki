@@ -1,6 +1,6 @@
 # WBLL: Webbase Layout Language
 
-**WBLL** is a compact, domain-specific language (DSL) for defining the HTML structure and interactive elements of a component. WBLL strings are stored in the `layout` property of [WBML](./WBML) objects.
+**WBLL** is a compact, domain-specific language (DSL) for defining the HTML structure and interactive elements of a component. WBLL strings are stored in the `layout` property of [WBDL](./WBDL) objects.
 
 ## Syntax
 

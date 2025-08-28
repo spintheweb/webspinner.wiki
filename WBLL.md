@@ -1,6 +1,6 @@
 # WBLL (Webbase Layout Language)
 
-The Webbase Markup Language (WBML) defines the high-level concept of *content*—a table, a form, or a calendar—used throughout a site. The Webbase Layout Language (WBLL), on the other hand, describes in detail the internal structure and behavior of these content elements. In summary, WBML specifies what type of content is present (e.g., a table), while WBLL defines how that content is rendered and behaves.
+The Webbase Description Language (WBDL) defines the high-level concept of *content*—a table, a form, or a calendar—used throughout a site. The Webbase Layout Language (WBLL), on the other hand, describes in detail the internal structure and behavior of these content elements. In summary, WBDL specifies what type of content is present (e.g., a table), while WBLL defines how that content is rendered and behaves.
 
 Contents retrieve structured data from various data sources. The associated WBLL then defines how this data is laid out and displayed to users, specifying the presentation and interactive features of the content.
 
