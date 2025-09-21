@@ -1,6 +1,6 @@
 Spin the web defines a language, an interpreter and a development environment.
 
-The language, WBOL (Webbase Ontology Language), describes webbases, webbases specify responses to requestes. WBOL handles contents In a REST router
+The language, WBDL (Webbase DescriptionLanguage), describes webbases, webbases specify responses to requestes. WBOL handles contents In a REST router
 
 The interpreter transforms requests 
 
