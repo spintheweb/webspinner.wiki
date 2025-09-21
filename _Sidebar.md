@@ -3,4 +3,4 @@
 * [Contents](https://github.com/spintheweb/webspinner/wiki/Contents)
 * [Security](https://github.com/spintheweb/webspinner/wiki/Security)
 * [Development](https://github.com/spintheweb/webspinner/wiki/Planning)
-* [STW Studio](https://github.com/spintheweb/webspinner/wiki/STW-Studio)
+* [STW Studio](https://github.com/spintheweb/webspinner/wiki/Managing-WBDL-Portals)
