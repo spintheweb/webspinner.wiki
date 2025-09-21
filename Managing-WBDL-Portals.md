@@ -1,18 +1,80 @@
-Spin the Web Studio is a webbaselet designed to ease the development of Spin the Web portals
+# Managing WBDL Portals
 
-Spin the Web portals, being written in WBDL, are editable with a plain text editor, however, as they grow their managment becomes difficult: Spin the Web Studio provides a web interface that eases the development. The fact that WBDL features WBDL fragments linking, naturally lends these fragments to version control management. WBDL fragments can include single content up to a hierarchy of areas.
+Spin the Web portals are authored in **WBDL** (Webbaselet Description Language), a modular format designed for clarity and version control. While WBDL files can be edited with any plain text editor, managing large portals can become complex. To address this, **Spin the Web Studio** provides a dedicated web interface for streamlined development.
 
-## Features
-This section describes Spin the Web Studio features.
+---
 
-1. Webbase explorer - analogous to a file explorer tree, the webbase Explorer shows root, areas, pages and contents.
-1. Data connection management - connections strings, query language insensitivity, preprocessor (injection prevention left to the developer)
-1. Roles and user management - roles based on company organigram, webo management levels
-1. Elements management
-1. Template editing
-1. Find/Replace
-1. Authorization management - visually identify the roles that have visibility
-1. Language management - visually identify missing language texts
-1. Multilingual vs multinational - the fact that a site is _localized_ in english does not mean it is designed for let's say the US market. Fiscal procedures are different for different english speaking countries, fiscal specific sites are  multinational.
-1. Direct web page interaction with contents
-1. Version control - git
+## WBDL Structure and Versioning
+
+WBDL supports **fragment linking**, allowing developers to compose portals from reusable units:
+
+- A fragment may contain a single content item or an entire hierarchy of areas.
+- This modularity lends itself naturally to **version control**, especially with Git.
+
+---
+
+## Spin the Web Studio as a Webbaselet
+
+Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
+
+- It becomes accessible to users assigned the `developers` role.
+- Access is triggered by pressing `Alt+F12` while browsing the portal.
+- This integration allows developers to manage and evolve the portal directly from within its runtime environment.
+
+---
+
+## Studio Features
+
+Spin the Web Studio enhances WBDL portal management with the following capabilities:
+
+### Webbase Explorer
+
+- Tree-based navigation of the portal structure
+- Displays root, areas, pages, and individual contents
+
+### Data Connection Management
+
+- Connection string configuration
+- Query language agnosticism
+- Preprocessor support (note: injection prevention is developer responsibility)
+
+### Roles and User Management
+
+- Role definitions aligned with organizational charts
+- Management levels for web operations
+
+### Element Management
+
+- Create, edit, and organize portal elements
+
+### Template Editing
+
+- Modify reusable templates across the portal
+
+### Find and Replace
+
+- Search and batch-edit across WBDL fragments
+
+### Authorization Management
+
+- Visual role-based visibility mapping
+- Identify which roles can access specific content
+
+### Language Management
+
+- Highlight missing translations
+- Support for multilingual and multinational configurations
+
+> Note: A site localized in English is not necessarily designed for the US market. Fiscal and legal requirements vary across English-speaking countries. Multinational sites address these distinctions.
+
+### Direct Page Interaction
+
+- Edit content directly from the rendered web page
+
+### Version Control
+
+- Native Git integration for tracking changes and collaboration
+
+---
+
+Spin the Web Studio bridges the gap between raw WBDL editing and scalable portal development. It empowers teams to manage complexity without sacrificing modularity.
