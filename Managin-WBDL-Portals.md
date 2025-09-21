@@ -1,9 +1,9 @@
-STW Studio is a site designed to ease the development of STW sites, [studio.spintheweb.org](https://studio.spintheweb.org).
+Spin the Web Studio is a webbaselet designed to ease the development of Spin the Web portals
 
-STW sites, being written in WBDL, are editable with a plain text editor, however, as they grow their managment becomes difficult: STW Studio provides a web interface that eases development. The fact that WBDL features WBDL fragments linking, naturally lends these fragments to version control management. WBDL fragments can include single content up to a hierarchy of areas.
+Spin the Web portals, being written in WBDL, are editable with a plain text editor, however, as they grow their managment becomes difficult: Spin the Web Studio provides a web interface that eases the development. The fact that WBDL features WBDL fragments linking, naturally lends these fragments to version control management. WBDL fragments can include single content up to a hierarchy of areas.
 
 ## Features
-This section describes STP Studio features.
+This section describes Spin the Web Studio features.
 
 1. Webbase explorer - analogous to a file explorer tree, the webbase Explorer shows root, areas, pages and contents.
 1. Data connection management - connections strings, query language insensitivity, preprocessor (injection prevention left to the developer)
