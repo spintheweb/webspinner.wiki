@@ -1,19 +1,78 @@
-Security addresses _authentication_ and _authorization_; while authentication verifies that an entity is who it claims to be, authorization allows or denies an authenticated entity access to a given service.
+# Security
 
-Spin the Web can handle authentication natively, as a user/password pair, alternatively as a service; authorization is handled natively and is _role_ based. Spin the Web has a set of predefined roles, more on them later, any number may be added. Roles are assigned to authenticated entities.
+Security in Spin the Web encompasses both **authentication** and **authorization**.
 
-## Role Based Authorization: the visibility paradigm
-Authorization for Spin the Web means _visibility_, specifically, visibility of contents: a visible content is served to a requester, an invisible content, as far as the requester is concerned, does not exist, thus an empty response is served (200 OK).
+- **Authentication** verifies that an entity is who it claims to be.
+- **Authorization** determines whether an authenticated entity can access a given service.
 
-A role assumes one of three states: true, false or undefined, in this last case the state is inherited. Roles are assigned to contents, pages, areas, and site, if roles are not assigned they are inherited from the parent elements recursively up to the root parent (site). The _guests_ role is automatically assigned to the portal home page and consequently its contents, all other elements, by definition, do not exist. 
+---
 
-### Roles
-Spin the Web predefines a set of undeleatable roles
-* guests
-* users
-* administrators
-* developers
-* webmasters
-* translators
+## Authentication
 
-It is usefull to define roles starting from an organigram. 
+Spin the Web supports native authentication via:
+
+- **User/password pairs**
+- **Service-based credentials** (e.g., API tokens or external identity providers)
+
+Authenticated entities are assigned one or more roles.
+
+### Initial Role Assignment
+
+When a portal is accessed, the requester is automatically treated as a **guest user**.
+
+- The guest user is assigned the `guests` role by default.
+- This role governs visibility for unauthenticated users.
+- Content not explicitly visible to `guests` will return a `200 OK` with an empty response.
+
+This ensures safe default behavior and prevents metadata leakage.
+
+---
+
+## Authorization: The Visibility Paradigm
+
+Authorization in Spin the Web is based on **visibility**. Content is either:
+
+- **Visible** → served to the requester
+- **Invisible** → treated as non-existent, returning a `200 OK` with an empty response
+
+This paradigm simplifies access control and enforces privacy by design.
+
+### Role States
+
+Each role can be in one of three states:
+
+- `true` → explicitly granted
+- `false` → explicitly denied
+- `undefined` → inherited from parent elements
+
+Inheritance follows a recursive model from the content up to the site root.
+
+### Role Assignment
+
+Roles can be assigned to:
+
+- Individual contents
+- Pages
+- Areas
+- Entire site
+
+If no role is explicitly assigned, it inherits from its parent.
+
+### Default Role: Guests
+
+The `guests` role is automatically assigned to the portal home page and its contents. All other elements are invisible to guests unless explicitly made visible.
+
+---
+
+## Predefined Roles
+
+Spin the Web defines the following non-deletable roles:
+
+- `guests`
+- `users`
+- `administrators`
+- `developers`
+- `webmasters`
+- `translators`
+
+You may define additional roles as needed. A good starting point is your organizational chart.
