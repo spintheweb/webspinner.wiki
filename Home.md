@@ -1,3 +1,5 @@
+![status: work in progress](https://img.shields.io/badge/status-WIP-yellow)
+
 # Welcome to the Spin the Web Wiki!
 
 **Spin the Web** is a framework for building data-driven, dynamic web applications. The core philosophy is centered around a powerful server-side engine, the **Webspinner**, which functions like a "server-side webbrowser." It dynamically "spins" pages and content for the client, much like a spider spins a web.
@@ -18,9 +20,8 @@ The Internet boils down to _accessing_ and _presenting_ data. Accessing is the a
 
 What exactly is a content for Spin the Web? A content is an element that consumes data, it is aware of:
 
-* When to consume data 
 * What data to consume
 * How to render the data
 * Where to do the rendering 
 
-A practical example should clarify the question. Immagine data sources like a company ERP, a CRM, an Email system, a PDM, a PLC, a blog, a file system, a webcam, a web service.
+A practical example should clarify the question. Immagine a data source like a company ERP, you wish to list the clients...
