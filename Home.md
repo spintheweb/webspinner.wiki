@@ -2,7 +2,7 @@
 
 # Welcome to the Spin the Web Wiki!
 
-**Spin the Web** is a framework for building data-driven, dynamic web applications. The core philosophy is centered around a powerful server-side engine, the **Webspinner**, which functions like a "server-side webbrowser." It dynamically "spins" pages and content for the client, much like a spider spins a web.
+**Spin the Web** is a framework for building data-driven, dynamic web applications. The core philosophy is centered around a server-side engine, the **Webspinner**, which functions like a "server-side webbrowser." It dynamically "spins" pages and content for the client, much like a spider spins a web.
 
 The entire application is defined declaratively in a central **Webbase**. This architecture is built on three fundamental languages:
 
@@ -28,6 +28,3 @@ A **content** in Spin the Web is a fundamental data-aware component that encapsu
 * **Data processing capabilities** - Can transform, manipulate, or process data before rendering, or delegate rendering to other contents
 
 Contents serve as the core building blocks of your application, seamlessly bridging raw data and user-facing presentation.
-
-
-A practical example should clarify the question. Immagine a data source like a company ERP, you wish to list the clients...

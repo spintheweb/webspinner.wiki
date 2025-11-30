@@ -18,7 +18,7 @@ The site is the root level area
 
 ## Webbase Architecture and Runtime
 
-A web server (or container) running Spin the Web is responsible for managing a single webbase. The webbase is stored initially in a WBDL (Webbase Description Language) file, which is loaded into memory at server startup and converted into a rich JavaScript object graph. Alongside this object graph, an index is built to enable fast lookup of individual elements by their `_id` or `slug` properties.
+A web server (or container) running Spin the Web is responsible for managing a single webbase. The webbase is stored initially in a WBDL (Webbase Description Language) file, which is loaded into memory at server startup and converted into a JavaScript object graph. Alongside this object graph, an index is built to enable fast lookup of individual elements by their `_id` or `slug` properties.
 
 To optimize performance, during the loading process, WBLL (Webbase Layout Language) layouts are not interpreted at runtime. Instead, they are transformed into JavaScript functions when the server starts or when layouts are updated. This approach eliminates the need to repeatedly parse or interpret WBLL, resulting in faster rendering and lower runtime overhead.
 
