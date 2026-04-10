@@ -1,18 +1,18 @@
-# WBDL (Webbase Description Language)
+# WBOL (Webbase Ontology Language)
 
-WBDL (Webbase Description Language) is a JSON-based language designed to formally describe the structure, navigation,
+WBOL (Webbase Ontology Language) is a JSON-based language designed to formally describe the structure, navigation,
 and contents of a website for the Spin the Web platform. It provides a standardized way to define the main building
 blocks of a site, areas, pages, and content elements, as well as supporting features like multilingual text, visibility,
 and hierarchical organization.
 
 ## Purpose
 
-The main goal of WBDL is to enable a clear, machine-readable definition of a website’s architecture, making it easier to
+The main goal of WBOL is to enable a clear, machine-readable definition of a website’s architecture, making it easier to
 manage, extend, and automate site generation and maintenance.
 
 ## Base Element
 
-All WBDL nodes inherit from a common base element, which defines the following properties:
+All WBOL nodes inherit from a common base element, which defines the following properties:
 
 - **_id**: Unique identifier (UUID) for each node (site, area, page, or content).
 - **type**: The type of node, one of `"site"`, `"area"`, `"page"`, or `"content"`.
@@ -110,6 +110,6 @@ All WBDL nodes inherit from a common base element, which defines the following p
 
 ## Summary
 
-WBDL (in JSON form) provides a comprehensive, extensible framework for describing every aspect of a website’s structure
+WBOL (in JSON form) provides a comprehensive, extensible framework for describing every aspect of a website’s structure
 and content, supporting modularity, multilingual capabilities, and flexible site organization. It is the foundation for
 building and managing sites within the Spin the Web ecosystem.

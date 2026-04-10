@@ -40,7 +40,7 @@ Every datasource returns a uniform recordset:
 - dsn: `stw`
 - command: JSONata expression evaluated against the site webbase; alternatively, a JSON array of field names to project from the current element JSON.
 - params: unused
-- notes: If `command` parses as a JSON array, the current element’s localized JSON is used (by default the current path, or `@_id` placeholder when provided) and projected to those fields. If `command` is a JSONata expression, it is evaluated against the full webbase (`STWSite.wbdl`).
+- notes: If `command` parses as a JSON array, the current element’s localized JSON is used (by default the current path, or `@_id` placeholder when provided) and projected to those fields. If `command` is a JSONata expression, it is evaluated against the full webbase (`STWSite.wbol`).
 - usage: read-only
 
 2) json (Inline JSON)

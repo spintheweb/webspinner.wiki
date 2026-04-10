@@ -1,12 +1,12 @@
-# Managing WBDL Portals
+# Managing WBOL Portals
 
-Spin the Web portals are authored in **WBDL** (Webbaselet Description Language), a modular format designed for clarity and version control. While WBDL files can be edited with any plain text editor, managing large portals can become complex. To address this, **Spin the Web Studio** provides a dedicated web interface for streamlined development.
+Spin the Web portals are authored in **WBOL** (Webbaselet Ontology Language), a modular format designed for clarity and version control. While WBOL files can be edited with any plain text editor, managing large portals can become complex. To address this, **Spin the Web Studio** provides a dedicated web interface for streamlined development.
 
 ---
 
-## WBDL Structure and Versioning
+## WBOL Structure and Versioning
 
-WBDL supports **fragment linking**, allowing developers to compose portals from reusable units:
+WBOL supports **fragment linking**, allowing developers to compose portals from reusable units:
 
 - A fragment may contain a single content item or an entire hierarchy of areas.
 - This modularity lends itself naturally to **version control**, especially with Git.
@@ -25,7 +25,7 @@ Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
 
 ## Studio Features
 
-Spin the Web Studio enhances WBDL portal management with the following capabilities:
+Spin the Web Studio enhances WBOL portal management with the following capabilities:
 
 ### Webbase Explorer
 
@@ -53,7 +53,7 @@ Spin the Web Studio enhances WBDL portal management with the following capabilit
 
 ### Find and Replace
 
-- Search and batch-edit across WBDL fragments
+- Search and batch-edit across WBOL fragments
 
 ### Authorization Management
 
@@ -77,4 +77,4 @@ Spin the Web Studio enhances WBDL portal management with the following capabilit
 
 ---
 
-Spin the Web Studio bridges the gap between raw WBDL editing and scalable portal development. It empowers teams to manage complexity without sacrificing modularity.
+Spin the Web Studio bridges the gap between raw WBOL editing and scalable portal development. It empowers teams to manage complexity without sacrificing modularity.
