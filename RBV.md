@@ -218,11 +218,11 @@ Content Elements provide an additional visibility setting that may be controlled
 
 Example:
 
-```typescript
+```js
 content.visible = true;
 ```
 
-```typescript
+```js
 content.visible = false;
 ```
 

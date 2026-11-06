@@ -227,7 +227,7 @@ Security considerations
 - Avoid logging secrets; use WBPL placeholders to inject sensitive values from session or server-side config.
 
 Implementation notes (server)
-- Add new `type` handlers in `stwComponents/stwDatasources.ts`:
+- Add new `type` handlers in `stwComponents/stwDatasources.js`:
 	- mqtt: connect once per dsn (with reconnect), keep a small in-memory ring buffer per subscribed topic; support publish/fetch.
 	- pop3: create a short-lived connection per request or a small pool; implement list/get commands.
 	- smtp: create a per-request client; implement send.
