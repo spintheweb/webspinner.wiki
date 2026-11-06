@@ -20,4 +20,4 @@ All contents explicitly declare or request the data they deal with. The other WB
 
 ## Web spinners basics
 
-As was mentioned above, WBOL is interpreted by a web spinner, the spinner receives REST requests that condition its behavior, normally, it outputs HTML fragments or documents, and just as easily JSON, XML, CSV, text... and more. Spinners can be developed in any programming language, this project has chosen Deno.
+As was mentioned above, WBOL is interpreted by a web spinner, the spinner receives REST requests that condition its behavior, normally, it outputs HTML fragments or documents, and just as easily JSON, XML, CSV, text... and more. Spinners can be developed in any programming language; this project's Webspinner implementation uses Node.js.

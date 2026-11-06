@@ -5,7 +5,6 @@ Contents render data by connecting to a datasource (dsn) and executing a command
 ### Where datasources are defined
 
 - Runtime loads connections from `./.data/datasources.json` at startup.
-- A default in-memory datasource `stw` is always available and points to the current site webbase.
 - You can also use the special dsn `json` for inline JSON data inside a content, without adding anything to `datasources.json`.
 
 Each entry in `datasources.json` follows this shape (fields vary by type):
@@ -13,7 +12,7 @@ Each entry in `datasources.json` follows this shape (fields vary by type):
 ```
 {
 	"name": "myApi",           // The dsn used by contents
-	"type": "api",             // One of: stw | json | api | mysql | postgres | mongodb | shell
+	"type": "api",             // One of: json | api | mysql | postgres | mongodb | shell
 	"host": "https://...",     // Base URL or hostname (by type)
 	"port": 443,                // Optional
 	"user": "...",             // For databases
@@ -36,34 +35,27 @@ Every datasource returns a uniform recordset:
 
 ### Supported datasource types
 
-1) stw (Site/Webbase)
-- dsn: `stw`
-- command: JSONata expression evaluated against the site webbase; alternatively, a JSON array of field names to project from the current element JSON.
-- params: unused
-- notes: If `command` parses as a JSON array, the current element’s localized JSON is used (by default the current path, or `@_id` placeholder when provided) and projected to those fields. If `command` is a JSONata expression, it is evaluated against the full webbase (`STWSite.wbol`).
-- usage: read-only
-
-2) json (Inline JSON)
+1) json (Inline JSON)
 - dsn: `json`
 - command: literal JSON (object or array). No external connection.
 - params: unused
 - usage: quick static/mock data without configuring a dsn
 
-3) api (HTTP JSON API)
+2) api (HTTP JSON API)
 - dsn: name from `datasources.json` with `type: "api"`
 - command: JSONata expression executed against the fetched JSON payload
 - params: querystring built from `content.params` after WBPL expansion; appended to `host` as `?params`
 - headers: `Content-Type` uses the datasource’s `contentType` or defaults to `application/json`
 - usage: read-only GET in current implementation; transform with JSONata (filtering, mapping, grouping)
 
-4) mysql (MySQL/MariaDB)
+3) mysql (MySQL/MariaDB)
 - dsn: name from `datasources.json` with `type: "mysql"`
 - command: SQL text after WBPL expansion (SELECT/INSERT/UPDATE/DELETE, etc.)
 - params: unused
 - connection: the runtime maintains the connection and auto-reconnects if it drops
 - usage: full read/write via SQL; `affectedRows` reflects DML result
 
-5) shell (External process)
+4) shell (External process)
 - dsn: name from `datasources.json` with `type: "shell"`
 - executable: taken from `host` (preferred), or the `name` field
 - command: a shell command string after WBPL expansion
@@ -74,12 +66,12 @@ Every datasource returns a uniform recordset:
 - safety: `sudo` is explicitly blocked
 - usage: read/write/side effects depending on your script; take care with security
 
-6) postgres, mongodb (Planned)
+5) postgres, mongodb (Planned)
 - Placeholders exist in the codebase, but connections/queries are not wired up yet. Track future updates for support parity with MySQL.
 
 ### Command semantics by type
 
-- stw/json/api use JSON/JSONata oriented commands and return structured rows for rendering.
+- json/api use JSON/JSONata oriented commands and return structured rows for rendering.
 - mysql uses SQL; anything your database accepts will run once WBPL has substituted placeholders.
 - shell delegates to an external runtime; you control the effect. If the output is JSON, it’s mapped to rows and fields automatically.
 
@@ -98,7 +90,7 @@ Every datasource returns a uniform recordset:
 	- MySQL: supported via SQL DML; `affectedRows` indicates what changed.
 	- Shell: possible, depends on your script’s behavior.
 	- API: current implementation fetches via GET only; writing would require extending the handler with method/body options.
-	- stw/json: read-only.
+	- json: read-only.
 
 Tip: The UI (WBLL) exposes actions such as `insert`, `update`, `delete`, `submit`, etc. Pair those with a suitable datasource (e.g., MySQL) and a command that performs the intended change. WBPL lets you bind form inputs and placeholders into your command safely.
 
@@ -317,4 +309,3 @@ Priorities to consider
 - Tier 3: AMQP/NATS, Influx/Timescale, LDAP, Kafka, SNMP
 
 All map into ISTWRecords with WBPL-expanded commands and respect per-content cache settings. For real-time types (MQTT, WebSocket, AMQP/NATS), reuse the existing server WebSocket channel to push updates to the browser and keep a small in-memory buffer for initial render.
-

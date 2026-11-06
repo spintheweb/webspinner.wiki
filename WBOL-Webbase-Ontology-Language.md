@@ -15,7 +15,7 @@ application's complete structure, content, and behavior in a single, hierarchica
 
 A typical WBOL object can contain the following properties:
 
-- `_id`: A unique identifier for the object.
+- `uuid`: A unique identifier for the object.
 - `type`: The type of the object (e.g., `Area`, `Page`, `Content`).
 - `name`: A human-readable name, often internationalized.
 - `slug`: A URL-friendly identifier.

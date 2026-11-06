@@ -16,8 +16,9 @@ These placeholders can be used as the content of an element or as the value of a
 `\a('alt="logo @@altezza"')`.
 
 -
-  - Placeholders are sequences matching: (@{1,3}[a-zA-Z0-9_$.]*[a-zA-Z0-9_]), e.g., @$user, @@email.to, @@@role,
-    @_status_.
+  - Placeholders are sequences matching: (@{1,2}[a-zA-Z0-9_$.]*[a-zA-Z0-9_]), e.g., @$user, @@email.to, @@role,
+    @_status. Single @ placeholders reference querystring parameters or cookies--to distinguish the two I use @_ for cookies.
+    Double @@ placeholders reference recordset fields, session, global or server variables in that order.
 -
   - Placeholders are replaced with their values from the `placeholders` map, or "" if not found.
 -

@@ -14,7 +14,7 @@ manage, extend, and automate site generation and maintenance.
 
 All WBOL nodes inherit from a common base element, which defines the following properties:
 
-- **_id**: Unique identifier (UUID) for each node (site, area, page, or content).
+- **uuid**: Unique identifier (UUID) for each node (site, area, page, or content).
 - **type**: The type of node, one of `"site"`, `"area"`, `"page"`, or `"content"`.
 - **name**: Multilingual name of the node, using a translation object.
 - **status**: Optional status code (single uppercase letter).
@@ -31,7 +31,7 @@ All WBOL nodes inherit from a common base element, which defines the following p
 - **description**: Multilingual description.
 - **slug**: Multilingual slug.
 
-### Site-specific Properties (`type: "site"`)
+### Portal-specific Properties (`type: "portal"`)
 
 - **lang**: Language code (e.g., "en" or "en-US").
 - **url**: Base URL of the site.
@@ -76,7 +76,7 @@ All WBOL nodes inherit from a common base element, which defines the following p
 
 ```json
 {
-	"_id": "uuid-for-site",
+	"uuid": "uuid-for-site",
 	"type": "site",
 	"lang": "en",
 	"url": "https://example.com",
@@ -84,18 +84,18 @@ All WBOL nodes inherit from a common base element, which defines the following p
 	"name": { "en": "Example Site" },
 	"children": [
 		{
-			"_id": "uuid-for-area",
+			"uuid": "uuid-for-area",
 			"type": "area",
 			"name": { "en": "Main Area" },
 			"children": [
 				{
-					"_id": "uuid-for-page",
+					"uuid": "uuid-for-page",
 					"type": "page",
 					"name": { "en": "Home" },
 					"template": "default",
 					"children": [
 						{
-							"_id": "uuid-for-content",
+							"uuid": "uuid-for-content",
 							"type": "content",
 							"subtype": "text",
 							"name": { "en": "Welcome" }
