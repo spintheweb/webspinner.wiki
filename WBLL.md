@@ -2,7 +2,7 @@
 
 The Webbase Ontology Language (WBOL) defines the high-level concept of *content*—a table, a form, or a calendar—used throughout a site. The Webbase Layout Language (WBLL), on the other hand, describes in detail the internal structure and behavior of these content elements. In summary, WBOL specifies what type of content is present (e.g., a table), while WBLL defines how that content is rendered and behaves.
 
-Contents retrieve structured data from various data sources. The associated WBLL then defines how this data is laid out and displayed to users, specifying the presentation and interactive features of the content.
+Contents retrieve structured data from various connectors. The associated WBLL then defines how this data is laid out and displayed to users, specifying the presentation and interactive features of the content.
 
 For example, given a content of type table, WBLL specifies:
 - The names of the columns
@@ -199,5 +199,4 @@ This change will require:
 
 > **Note:**  
 > This syntax improvement is a planned feature and not yet implemented. The current WBLL syntax remains as documented above. Watch this space for updates as the new syntax
-
 

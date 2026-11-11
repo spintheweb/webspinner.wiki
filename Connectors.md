@@ -1,17 +1,17 @@
-## Datasources
+# Connectors
 
-Contents render data by connecting to a datasource (dsn) and executing a command. The command can query data and, depending on the datasource, can also perform edits such as insert, update, and delete. Placeholders and expressions are expanded before execution, so commands can be dynamic and context-aware.
+Contents connect to a configured connector and execute commands to retrieve or change data. Placeholders and expressions are expanded before execution, so commands can be dynamic and context-aware.
 
-### Where datasources are defined
+### Where connectors are defined
 
-- Runtime loads connections from `./.data/datasources.json` at startup.
-- You can also use the special dsn `json` for inline JSON data inside a content, without adding anything to `datasources.json`.
+- The runtime loads connector definitions from `./.data/connectors.json` at startup.
+- The special `json` connector provides inline JSON data without an entry in `connectors.json`.
 
-Each entry in `datasources.json` follows this shape (fields vary by type):
+Each connector entry in `connectors.json` follows this shape (fields vary by type):
 
 ```
 {
-	"name": "myApi",           // The dsn used by contents
+	"name": "myApi",           // The connector used by contents
 	"type": "api",             // One of: json | api | mysql | postgres | mongodb | shell
 	"host": "https://...",     // Base URL or hostname (by type)
 	"port": 443,                // Optional
@@ -24,39 +24,39 @@ Each entry in `datasources.json` follows this shape (fields vary by type):
 
 ### Placeholder expansion (WBPL)
 
-Before a command or params are sent to the datasource, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
+Before a command or params are sent to the connector, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
 
 ### Return shape
 
-Every datasource returns a uniform recordset:
+Every connector returns a uniform recordset:
 - `fields`: array of `{ name: string, type?: string }`
 - `rows`: array of plain objects
 - `affectedRows`: number (for writes, or row count for reads when available)
 
-### Supported datasource types
+### Supported connector types
 
 1) json (Inline JSON)
-- dsn: `json`
+- connector: `json`
 - command: literal JSON (object or array). No external connection.
 - params: unused
-- usage: quick static/mock data without configuring a dsn
+- usage: quick static/mock data without configuring a connector
 
 2) api (HTTP JSON API)
-- dsn: name from `datasources.json` with `type: "api"`
+- connector: name from `connectors.json` with `type: "api"`
 - command: JSONata expression executed against the fetched JSON payload
 - params: querystring built from `content.params` after WBPL expansion; appended to `host` as `?params`
-- headers: `Content-Type` uses the datasource’s `contentType` or defaults to `application/json`
+- headers: `Content-Type` uses the connector’s `contentType` or defaults to `application/json`
 - usage: read-only GET in current implementation; transform with JSONata (filtering, mapping, grouping)
 
 3) mysql (MySQL/MariaDB)
-- dsn: name from `datasources.json` with `type: "mysql"`
+- connector: name from `connectors.json` with `type: "mysql"`
 - command: SQL text after WBPL expansion (SELECT/INSERT/UPDATE/DELETE, etc.)
 - params: unused
 - connection: the runtime maintains the connection and auto-reconnects if it drops
 - usage: full read/write via SQL; `affectedRows` reflects DML result
 
 4) shell (External process)
-- dsn: name from `datasources.json` with `type: "shell"`
+- connector: name from `connectors.json` with `type: "shell"`
 - executable: taken from `host` (preferred), or the `name` field
 - command: a shell command string after WBPL expansion
 - invocation: 
@@ -89,14 +89,16 @@ Every datasource returns a uniform recordset:
 - Writes (insert/update/delete):
 	- MySQL: supported via SQL DML; `affectedRows` indicates what changed.
 	- Shell: possible, depends on your script’s behavior.
-	- API: current implementation fetches via GET only; writing would require extending the handler with method/body options.
+	- API content queries use GET; WBLL action buttons can send write methods to a configured API endpoint.
 	- json: read-only.
 
-Tip: The UI (WBLL) exposes actions such as `insert`, `update`, `delete`, `submit`, etc. Pair those with a suitable datasource (e.g., MySQL) and a command that performs the intended change. WBPL lets you bind form inputs and placeholders into your command safely.
+### WBLL action buttons
 
-## Protocol datasources (proposed)
+The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The connector argument names the configured connector. For MySQL, insert/update/delete use the command's SELECT source to identify the table and submit the matching form fields; `stwsubmit` executes its command. For an API connector, the command is an endpoint on the configured host and submitted fields are sent as a JSON body for write actions. Shell action commands run against the configured shell connector and must not contain WBPL placeholders. Search and filter use GET; write actions use PUT, PATCH, DELETE, or POST as appropriate and redirect to the destination with GET.
 
-Beyond HTTP APIs and SQL, the engine can be extended to support protocol-oriented datasources. Below are designs for MQTT, POP3, and SMTP that integrate cleanly with the existing command() shape and recordset output.
+## Protocol connectors (proposed)
+
+Beyond HTTP APIs and SQL, the engine can be extended to support protocol-oriented connectors. Below are designs for MQTT, POP3, and SMTP that integrate cleanly with the existing command() shape and recordset output.
 
 These are not enabled in the current build; they’re sketched to guide implementation and configuration. If you want, I can wire these up next.
 
@@ -107,7 +109,7 @@ Use cases:
 - Publish control messages from forms/buttons
 - Live updates via WebSocket to clients when new MQTT messages arrive
 
-Datasource config (datasources.json):
+Connector configuration (`connectors.json`):
 ```
 {
 	"name": "iot",
@@ -154,7 +156,7 @@ Notes
 Use cases:
 - Read email messages for a dashboard (sender, subject, date, small body preview)
 
-Datasource config (datasources.json):
+Connector configuration (`connectors.json`):
 ```
 {
 	"name": "inbox",
@@ -182,14 +184,14 @@ Returned rows
 - get: `{ uid, from, to, subject, date, text, html, attachments: [...] }`
 
 Notes
-- POP3 is simple but limited (no folders, no server-side search). If you need richer filters and flags, prefer an IMAP datasource instead.
+- POP3 is simple but limited (no folders, no server-side search). If you need richer filters and flags, prefer an IMAP connector instead.
 
 ### SMTP (send mail)
 
 Use cases:
 - Send emails from forms/workflows
 
-Datasource config (datasources.json):
+Connector configuration (`connectors.json`):
 ```
 {
 	"name": "mailer",
@@ -227,14 +229,14 @@ Security considerations
 - Avoid logging secrets; use WBPL placeholders to inject sensitive values from session or server-side config.
 
 Implementation notes (server)
-- Add new `type` handlers in `stwComponents/stwDatasources.js`:
-	- mqtt: connect once per dsn (with reconnect), keep a small in-memory ring buffer per subscribed topic; support publish/fetch.
+- Add new `type` handlers in `stwComponents/stwConnectors.js`:
+	- mqtt: connect once per connector (with reconnect), keep a small in-memory ring buffer per subscribed topic; support publish/fetch.
 	- pop3: create a short-lived connection per request or a small pool; implement list/get commands.
 	- smtp: create a per-request client; implement send.
 - Return `ISTWRecords` for uniform rendering, and honor per-content caching where safe (e.g., cache POP3 list for a few seconds).
 - For MQTT live updates, reuse the existing WebSocket to forward new messages to the browser.
 
-## Other high-impact datasources
+## Other high-impact connectors
 
 These options come up frequently in dashboards, integration hubs, and admin tools. Each maps cleanly to the existing command/records contract and can be added incrementally.
 

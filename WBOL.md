@@ -55,7 +55,7 @@ All WBOL nodes inherit from a common base element, which defines the following p
 - **subtype**: Content subtype, either `"text"` or `"serversidecode"`.
 - **section**: Section identifier.
 - **sequence**: Ordering number within the section.
-- **dsn**: Data source name (optional).
+- **connector**: Connector name (optional).
 - **command**: Command string (optional).
 - **parameters**: Parameters for the command (optional).
 - **layout**: Multilingual layout definition.

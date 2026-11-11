@@ -20,8 +20,8 @@ A typical WBOL object can contain the following properties:
 - `name`: A human-readable name, often internationalized.
 - `slug`: A URL-friendly identifier.
 - `children`: An array of child objects, defining the hierarchy.
-- `dsn`: The data source name for data retrieval.
-- `command`: A command (e.g., in JSONata) to transform the data from the DSN.
+- `connector`: The connector name for data retrieval.
+- `command`: A command (e.g., in JSONata) to transform the data from the Connector.
 - `layout`: An object containing the [WBLL](./WBLL) string that defines the component's HTML structure.
 - `section`: A hint for where the component should be rendered on a page (e.g., `stwShowModal`, `stwSidebar`).
 - `visibility`: Rules defining which users can see the content.

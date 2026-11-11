@@ -16,7 +16,7 @@ Contents are the fundamental elements of WBOL, they represent interactive data u
 * _organizational contents_ - wrap contents in organized manners such as tabs, calendar, trees, graphs, menus...
 * _special contents_ - shortcut, api
 
-All contents explicitly declare or request the data they deal with. The other WBOL elements address higher organization (pages, areas and site), accessibility (data sources, groups and VCL) and localization (texts). WBOL has an associated layout API and a text preprocessor.
+All contents explicitly declare or request the data they deal with. The other WBOL elements address higher organization (pages, areas and site), accessibility (connector, groups and VCL) and localization (texts). WBOL has an associated layout API and a text preprocessor.
 
 ## Web spinners basics
 

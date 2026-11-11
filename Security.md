@@ -68,6 +68,7 @@ The `guests` role is automatically assigned to the portal home page and its cont
 
 Spin the Web defines the following non-deletable roles:
 
+- `roots`
 - `guests`
 - `users`
 - `administrators`

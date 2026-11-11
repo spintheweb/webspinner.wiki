@@ -59,16 +59,16 @@ Below are examples of common WBLL constructs and the HTML they produce.
 
 **Buttons**
 
--   **WBLL:** `b('/;Save Changes')`
--   **HTML:** `<button>Save Changes</button>`
--   **Explanation:** The `b` token creates a button. The first argument is the destination the second the button label. TODO: Most likely this token will be similar to `a`.
+-   **WBLL:** `b('/customers;stwsubmit;erp;exec spDoStuff')t('Run')`
+-   **HTML behavior:** Submits the form to a server-side action; after it completes, the browser loads `/customers` with GET.
+-   **Explanation:** The arguments specify the destination, action, and (where required) an execution environment and action-specific arguments. Use `.` as the current URL. Search/filter submit as GET; insert/update/delete use PUT/PATCH/DELETE; other actions such as submit and logon use POST.
 
 ### Attributes
 
 Attributes can be added to most elements using the `\a` token.
 
--   **WBLL:** `b('/;Save;;stw;go')\a('class="btn btn-primary"') `
--   **HTML:** `<button class="btn btn-primary">Save</button>`
+-   **WBLL:** `b('/;stwsubmit;erp;exec spDoStuff')t('Save')\a('class="btn btn-primary"') `
+-   **HTML:** A submit button with the specified class.
 -   **Explanation:** The `\a` token that follows the `b` token adds the `class` attribute to the button.
 
 ### Form Inputs

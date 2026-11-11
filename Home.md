@@ -6,7 +6,7 @@
 
 The entire application is defined declaratively in a central **Webbase**. This architecture is built on three fundamental languages:
 
-1.  **[WBOL (Webbase Ontology Language)](https://github.com/spintheweb/webspinner/wiki/WBOL)**: The blueprint of the application. A JSON-based structure that defines all pages, content, APIs, their relationships, and their data sources.
+1.  **[WBOL (Webbase Ontology Language)](https://github.com/spintheweb/webspinner/wiki/WBOL)**: The blueprint of the application. A JSON-based structure that defines all pages, content, APIs, their relationships, and their connectors.
 
 2.  **[WBLL (Webbase Layout Language)](https://github.com/spintheweb/webspinner/wiki/WBLL)**: The presentation language. A concise, domain-specific language (DSL) used within WBOL to define the HTML structure and interactive components.
 
@@ -22,7 +22,7 @@ The Internet fundamentally revolves around _accessing_ and _presenting_ data. Ac
 
 A **content** in Spin the Web is a fundamental data-aware component that encapsulates both data consumption and presentation logic. Each content defines:
 
-* **What data to consume** - Specific data sources and queries required
+* **What data to consume** - Specific connectors and queries required
 * **How to render the data** - Presentation format and styling rules  
 * **Where to perform rendering** - Target location within the web application
 * **Data processing capabilities** - Can transform, manipulate, or process data before rendering, or delegate rendering to other contents

@@ -78,11 +78,7 @@ Visibility resolution follows the sequence below:
 
 #### Portal Home Page
 
-The Portal Home Page is always visible.
-
-This guarantees that every portal provides a universally accessible entry point.
-
-This exception applies only to the Portal Home Page itself. No assumptions are made about the visibility of any descendant elements.
+The Portal Home Page is always visible. This guarantees that every portal provides a universally accessible entry point. This exception applies only to the Portal Home Page itself. No assumptions are made about the visibility of any descendant elements.
 
 #### Local RBV Evaluation
 
@@ -91,19 +87,15 @@ An element may define visibility assignments for one or more roles.
 Example:
 
 ```text
-Administrator = true
-Employee      = false
+Administrators = true
+Employees      = false
 ```
 
 When one or more roles associated with the current session match assignments defined on the element, those assignments participate in visibility resolution.
 
 #### Ancestor Inheritance
 
-If the element cannot determine visibility from its own RBV assignments, resolution is delegated to the parent element.
-
-This process continues recursively until a visibility decision is obtained or the hierarchy is exhausted.
-
-Inheritance allows visibility policies to be defined at higher levels and reused by descendant elements.
+If the element cannot determine visibility from its own RBV assignments, resolution is delegated to the parent element. This process continues recursively until a visibility decision is obtained or the hierarchy is exhausted. Inheritance allows visibility policies to be defined at higher levels and reused by descendant elements.
 
 #### No Visibility Resolution
 
@@ -113,23 +105,19 @@ If visibility cannot be resolved locally and no ancestor provides a visibility d
 
 ### 9.3.5 Positive Visibility Aggregation
 
-A session may possess multiple roles.
-
-When multiple matching visibility assignments are found, all of them participate in visibility resolution.
-
-Visibility is granted whenever at least one matching role grants visibility.
+A session may possess multiple roles. When multiple matching visibility assignments are found, all of them participate in visibility resolution. Visibility is granted whenever at least one matching role grants visibility.
 
 Example:
 
 ```text
-Administrator = true
-Employee      = false
+Administrators = true
+Employees      = false
 ```
 
 Session:
 
 ```text
-Roles = [Employee]
+Roles = [Employees]
 ```
 
 Result:
@@ -141,7 +129,7 @@ Not Visible
 Session:
 
 ```text
-Roles = [Administrator]
+Roles = [Administrators]
 ```
 
 Result:
@@ -153,7 +141,7 @@ Visible
 Session:
 
 ```text
-Roles = [Employee, Administrator]
+Roles = [Employees, Administrators]
 ```
 
 Result:
@@ -174,17 +162,15 @@ A role assigned the value `false` does not override visibility granted by anothe
 
 ### 9.3.6 Independent Visibility of Elements
 
-Visibility is evaluated independently for every element.
-
-The visibility of a Page does not imply the visibility of its Content Elements.
+Visibility is evaluated independently for every element. The visibility of a Page does not imply the visibility of its Content Elements.
 
 Consider:
 
 ```text
-Products Page            Visible to Guest
+Products Page            Visible to Guests
 
 ├── Product List         No RBV assignment
-├── Product Editor       Visible to Editor
+├── Product Editor       Visible to Editors
 └── Search Panel         No RBV assignment
 ```
 
@@ -206,9 +192,7 @@ Product Editor           Visible
 Search Panel             Visible
 ```
 
-The visibility of one element must never be inferred from the visibility of another.
-
-Each element performs its own visibility resolution before being delivered.
+The visibility of one element must never be inferred from the visibility of another. Each element performs its own visibility resolution before being delivered.
 
 ---
 
@@ -269,21 +253,13 @@ Each Content request performs its own visibility resolution.
 
 ```text
 Request Page
-    │
     ├── Evaluate Page Visibility
-    │
     └── Return Page Definition
-             │
              ├── Request Content A
-             │         │
              │         └── Resolve Visibility
-             │
              ├── Request Content B
-             │         │
              │         └── Resolve Visibility
-             │
              └── Request Content C
-                       │
                        └── Resolve Visibility
 ```
 
@@ -350,4 +326,4 @@ Its principal characteristics are:
 - Every Content request performs its own visibility resolution.
 - A visible Page may legitimately contain no visible Content Elements.
 
-RBV therefore provides a simple, hierarchical, and predictable mechanism for controlling the visibility of
+RBV therefore provides a simple, hierarchical, and predictable mechanism for controlling the visibility of Spin the Web elements

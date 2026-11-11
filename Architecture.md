@@ -1,6 +1,6 @@
 # Webbase Structure
 
-Spin the Web defines these four basic elements: _content_, _page_, _area_ and _site_. 
+Spin the Web defines these four basic elements: _content_, _page_, _area_ and _portal_. 
 
 These elements inherit from a base element that defines...
 

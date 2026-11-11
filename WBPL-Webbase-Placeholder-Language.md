@@ -7,7 +7,7 @@ data into [WBLL](./WBLL) strings during the rendering process.
 
 WBPL uses special prefixes to denote placeholders:
 
-- `@@placeholder`: Used for data that comes from a record set or the fields of a data source command. For example, in
+- `@@placeholder`: Used for data that comes from a record set or the fields of a connector command. For example, in
   `hl('@@name')`, `@@name` would be replaced by the value of the `name` field from the current record.
 - `@placeholder`: Used for global or session-level data. For example, `@session` could be replaced by the current user's
   session ID.
