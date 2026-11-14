@@ -87,7 +87,7 @@ An element may define visibility assignments for one or more roles.
 Example:
 
 ```text
-Administrators = true
+Administrator = true
 Employees      = false
 ```
 
@@ -110,7 +110,7 @@ A session may possess multiple roles. When multiple matching visibility assignme
 Example:
 
 ```text
-Administrators = true
+Administrator = true
 Employees      = false
 ```
 
@@ -129,7 +129,7 @@ Not Visible
 Session:
 
 ```text
-Roles = [Administrators]
+Roles = [Administrator]
 ```
 
 Result:
@@ -141,7 +141,7 @@ Visible
 Session:
 
 ```text
-Roles = [Employees, Administrators]
+Roles = [Employees, Administrator]
 ```
 
 Result:
@@ -167,7 +167,7 @@ Visibility is evaluated independently for every element. The visibility of a Pag
 Consider:
 
 ```text
-Products Page            Visible to Guests
+Products Page            Visible to Guest
 
 ├── Product List         No RBV assignment
 ├── Product Editor       Visible to Editors
@@ -285,7 +285,7 @@ Portal Home Page
 
 ├── Welcome Banner        visible = false
 ├── News Feed             Editors only
-└── Admin Panel           Administrators only
+└── Admin Panel           Administrator only
 ```
 
 Guest session:

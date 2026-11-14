@@ -20,9 +20,9 @@ Authenticated entities are assigned one or more roles.
 
 When a portal is accessed, the requester is automatically treated as a **guest user**.
 
-- The guest user is assigned the `guests` role by default.
+- The guest user is assigned the `guest` role by default.
 - This role governs visibility for unauthenticated users.
-- Content not explicitly visible to `guests` will return a `200 OK` with an empty response.
+- Content not explicitly visible to `guest` will return a `200 OK` with an empty response.
 
 This ensures safe default behavior and prevents metadata leakage.
 
@@ -58,9 +58,9 @@ Roles can be assigned to:
 
 If no role is explicitly assigned, it inherits from its parent.
 
-### Default Role: Guests
+### Default Role: Guest
 
-The `guests` role is automatically assigned to the portal home page and its contents. All other elements are invisible to guests unless explicitly made visible.
+The `guest` role is automatically assigned to the portal home page and its contents. All other elements are invisible to users without the guest role unless explicitly made visible.
 
 ---
 
@@ -68,12 +68,14 @@ The `guests` role is automatically assigned to the portal home page and its cont
 
 Spin the Web defines the following non-deletable roles:
 
-- `roots`
-- `guests`
-- `users`
-- `administrators`
-- `developers`
-- `webmasters`
-- `translators`
+- `root`
+- `administrator`
+- `guest`
+- `user`
+- `developer`
+- `leaddeveloper`
+- `seo`
 
 You may define additional roles as needed. A good starting point is your organizational chart.
+
+The `administrator` role manages users and may assign any role except `root`, `developer`, `leaddeveloper`, and `seo`. LeadDeveloper users may manage `developer` and `seo` assignments; `root` may manage any role. Users with the `developer` role may edit elements whose effective `developer` visibility is true, including localized metadata. SEO users may edit only names, slugs, keywords, and descriptions on elements whose effective `seo` visibility is true. Only LeadDeveloper users may change element RBV, and they cannot assign visibility to `root` or `administrator`. LeadDeveloper users and root manage connectors; administrator users do not. At the portal level, only `root` is visible; other roles are denied unless an element below the portal explicitly grants visibility.

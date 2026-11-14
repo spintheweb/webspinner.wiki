@@ -17,7 +17,7 @@ WBOL supports **fragment linking**, allowing developers to compose portals from 
 
 Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
 
-- It becomes accessible to users assigned the `developers` role.
+- It becomes accessible to users assigned the `developer` role.
 - Access is triggered by pressing `Alt+F12` while browsing the portal.
 - This integration allows developers to manage and evolve the portal directly from within its runtime environment.
 
