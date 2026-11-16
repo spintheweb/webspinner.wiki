@@ -23,7 +23,7 @@ A typical WBOL object can contain the following properties:
 - `connector`: The connector name for data retrieval.
 - `command`: A command (e.g., in JSONata) to transform the data from the Connector.
 - `layout`: An object containing the [WBLL](./WBLL) string that defines the component's HTML structure.
-- `section`: A hint for where the component should be rendered on a page (e.g., `stwShowModal`, `stwSidebar`).
+- `section`: A hint for where the component should be rendered on a page (e.g., `stwOpenModal`, `stwSidebar`).
 - `visibility`: Rules defining which users can see the content.
 
 For a more detailed breakdown of the schema, see the main [WBOL](./WBOL) page.
