@@ -37,6 +37,14 @@ Every connector returns a uniform recordset:
 
 ### Supported connector types
 
+### Built-in assistant connector
+
+The reserved `assistant` connector is in-process, like `wbol`, and is never configured in
+`connectors.json`. It requires the `developer` role. As with `wbol`, `parameters` is the
+resource and the query body is a JSONata expression. Read resources: `/state`, `/history`
+and `/proposal`. Actions: `b('.;stwsubmit;assistant;/chat')` (fields `uuid`, `message`,
+`consent=yes`) and `b('.;stwsubmit;assistant;/apply')`.
+
 ### Built-in wbol connector
 
 The `parameters` attribute is a resource relative to `/wbol`, beginning with `/`;
