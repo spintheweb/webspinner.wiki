@@ -6,6 +6,7 @@ Contents connect to a configured connector and execute commands to retrieve or c
 
 - The runtime loads connector definitions from `./.data/connectors.json` at startup.
 - The special `json` connector provides inline JSON data without an entry in `connectors.json`.
+- The built-in `wbol` connector accesses the WBOL API in-process using the current session.
 
 Each connector entry in `connectors.json` follows this shape (fields vary by type):
 
@@ -25,6 +26,7 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 ### Placeholder expansion (WBPL)
 
 Before a command or params are sent to the connector, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
+`@@stwlanguage` is the current session language.
 
 ### Return shape
 
@@ -34,6 +36,41 @@ Every connector returns a uniform recordset:
 - `affectedRows`: number (for writes, or row count for reads when available)
 
 ### Supported connector types
+
+### Built-in wbol connector
+
+The `parameters` attribute is a resource relative to `/wbol`, beginning with `/`;
+the query body is a JSONata expression applied to the response. For example:
+
+```xml
+<query connector="wbol" parameters="/@uuid"><![CDATA[$]]></query>
+```
+
+Use `parameters="/"` to query the accessible webbase tree. To select a localized
+field, bind the language outside JSONata object or array expressions because WBPL
+treats braces and brackets containing placeholders as conditional syntax:
+
+```xml
+<query connector="wbol" parameters="/"><![CDATA[
+($lang := "@@stwlanguage"; {
+  "uuid": uuid,
+  "type": type,
+  "name": $lookup(name, $lang),
+  "slug": $lookup(slug, $lang),
+  "children": [children.{
+    "uuid": uuid,
+    "type": type,
+    "name": $lookup(name, $lang),
+    "slug": $lookup(slug, $lang)
+  }]
+})
+]]></query>
+```
+
+The tree is role-filtered. Developer responses contain locale maps, while SEO-only
+responses contain localized strings. The example above targets developer responses.
+For action buttons and WBLL choice controls, the `wbol` command remains a
+resource path; choice controls use the untransformed response.
 
 1) json (Inline JSON)
 - connector: `json`
