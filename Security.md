@@ -16,13 +16,17 @@ Spin the Web supports native authentication via:
 
 Authenticated entities are assigned one or more roles.
 
+New usernames must contain at least four ASCII letters, digits, underscores or
+dots, or be an ASCII email address. Usernames are case-sensitive; `guest` and
+`root` are reserved.
+
 ### Initial Role Assignment
 
 When a portal is accessed, the requester is automatically treated as a **guest user**.
 
 - The guest user is assigned the `guest` role by default.
 - This role governs visibility for unauthenticated users.
-- Content not explicitly visible to `guest` will return a `200 OK` with an empty response.
+- Content not visible to `guest` returns an empty `204 No Content` response.
 
 This ensures safe default behavior and prevents metadata leakage.
 
@@ -33,7 +37,8 @@ This ensures safe default behavior and prevents metadata leakage.
 Authorization in Spin the Web is based on **visibility**. Content is either:
 
 - **Visible** → served to the requester
-- **Invisible** → treated as non-existent, returning a `200 OK` with an empty response
+- **Invisible content** → not delivered, returning `204 No Content`
+- **Invisible page or area** → redirected to the portal home page
 
 This paradigm simplifies access control and enforces privacy by design.
 

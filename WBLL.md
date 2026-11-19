@@ -90,6 +90,10 @@ It also adds a caption, a header, paginates the results, and shows a custom mess
 
 WBLL uses a compact, function-like syntax to define how a Spin the Web content element should be rendered in HTML. Each symbol typically starts with a letter followed by parameters in parentheses. Some directives are chainable.
 
+`o('/path/to/content')p('name;value')` embeds local content through a
+WebSocket-loaded article placeholder, using the current session. Absolute
+external URLs are fetched and included as before. `O()` renders an HTML embed.
+
 ### Common Directives
 
 - **\s(options)**  

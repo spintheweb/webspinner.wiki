@@ -62,6 +62,7 @@ All Spin the Web elements are independently requestable.
 | Content | Requested Content |
 
 Regardless of how an element is reached, visibility is evaluated before the element is delivered to the client.
+An invisible page or area redirects to the portal home page. Invisible content is not delivered.
 
 ---
 
