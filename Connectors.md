@@ -34,10 +34,8 @@ Before a command or params are sent to the connector, placeholders are expanded 
 
 ### Return shape
 
-Every connector returns a uniform recordset:
-- `fields`: array of `{ name: string, type?: string }`
-- `rows`: array of plain objects
-- `affectedRows`: number (for writes, or row count for reads when available)
+Content queries return a recordset with `fields` (field names), `rows`, and
+`affectedRows` (the row count when available). Action results vary by operation.
 
 ### Supported connector types
 
@@ -95,16 +93,20 @@ resource path; choice controls use the untransformed response.
 - command: JSONata expression executed against the fetched JSON payload
 - params: querystring built from `content.params` after WBPL expansion; appended to `host` as `?params`
 - headers: `Content-Type` uses the connector’s `contentType` or defaults to `application/json`
-- usage: read-only GET in current implementation; transform with JSONata (filtering, mapping, grouping)
+- usage: content queries use GET and can transform the response with JSONata; actions can send write requests.
 
-3) mysql (MySQL/MariaDB)
-- connector: ID from `connectors.json` with `type: "mysql"`
-- command: SQL text after WBPL expansion (SELECT/INSERT/UPDATE/DELETE, etc.)
+3) mysql, postgres, mssql
+- connector: ID from `connectors.json` with the corresponding SQL type
+- command: native SQL text after WBPL expansion
 - params: unused
-- connection: the runtime maintains the connection and auto-reconnects if it drops
-- usage: full read/write via SQL; `affectedRows` reflects DML result
+- usage: queries and CRUD actions; `affectedRows` reflects DML results
 
-4) node (External process)
+4) mongodb
+- connector: ID from `connectors.json` with `type: "mongodb"`
+- command: Extended JSON specifying a collection and optional query options, for example `{"collection":"customers","filter":{"status":"active"}}`.
+- CRUD actions use the collection, optional filter, and submitted fields. The default key is `_id`.
+
+5) node (External process)
 - connector: ID from `connectors.json` with `type: "node"`
 - host: with `DEPLOYED=true`, the absolute path to an administrator-provisioned launcher. With `DEPLOYED=false`, host is optional and ignored during execution. Only root can create, modify, or delete Node connector configurations through the API.
 - command: JavaScript after WBPL expansion; output JSON on stdout for structured rows, or plain text for one row per line.
@@ -114,41 +116,27 @@ resource path; choice controls use the untransformed response.
 - security: with `DEPLOYED=true`, scripts run with the launcher's OS permissions and a minimal environment. A launcher must enforce OS isolation; merely running `node` does not. With `DEPLOYED=false`, Node runs directly with Webspinner's OS permissions and full environment, including credentials; use this mode only in a trusted development environment. WBPL values become executable source, so do not insert untrusted values into code.
 - failures: a nonzero exit is reported as an error. In deployed mode, the connector also reports a missing launcher or a 30-second timeout; the launcher must manage its own child processes and termination. Development mode has no timeout.
 
-5) postgres, mongodb (Planned)
-- Placeholders exist in the codebase, but connections/queries are not wired up yet. Track future updates for support parity with MySQL.
-
-### Command semantics by type
-
-- json/api use JSON/JSONata oriented commands and return structured rows for rendering.
-- mysql uses SQL; anything your database accepts will run once WBPL has substituted placeholders.
-- node delegates JavaScript to the configured launcher. If the output is JSON, it is mapped to rows and fields automatically.
-
-### Caching
-
-- Per-content caching is supported via the content’s `cache` property:
-	- `cache` = seconds to keep the last result
-	- `cache` = `-1` caches indefinitely until process restart
-	- `cache` omitted or `0` disables caching
-- The cache key is derived from the content id and expanded `params`, so different parameterizations cache separately.
+6) imap and smtp
+- IMAP content queries list messages or retrieve a message; SMTP actions send plain-text email.
+- See [Mail connector setup](https://github.com/spintheweb/webspinner/blob/main/deployment/README.md#mail-connector-setup) for configuration and TLS requirements.
 
 ### CRUD considerations
 
-- Reads: all supported types can return rows suitable for layouts.
+- Reads: json, api, SQL, MongoDB, Node, and IMAP can return rows suitable for layouts.
 - Writes (insert/update/delete):
-	- MySQL: supported via SQL DML; `affectedRows` indicates what changed.
+	- SQL and MongoDB: supported through CRUD actions.
 	- Node: possible, depends on your script's behavior and OS permissions.
 	- API content queries use GET; WBLL action buttons can send write methods to a configured API endpoint.
+	- SMTP sends mail with `stwsubmit`.
 	- json: read-only.
 
 ### WBLL action buttons
 
-The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The connector argument names the configured connector. For MySQL, insert/update/delete use the command's SELECT source to identify the table and submit the matching form fields; `stwsubmit` executes its command. For an API connector, the command is an endpoint on the configured host and submitted fields are sent as a JSON body for write actions. Node action commands run through the configured Node launcher and support WBPL placeholders. Search and filter use GET; write actions use PUT, PATCH, DELETE, or POST as appropriate and redirect to the destination with GET.
+The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The connector argument is the connector ID. For SQL connectors, insert/update/delete use the command's SELECT source to identify the table and submit the matching form fields; `stwsubmit` executes its command. For an API connector, the command is an endpoint on the configured host and submitted fields are sent as a JSON body for write actions. Node action commands support WBPL placeholders and follow the deployment rules above. Search and filter use GET; write actions use PUT, PATCH, DELETE, or POST as appropriate and redirect to the destination with GET.
 
 ## Protocol connectors (proposed)
 
-Beyond HTTP APIs and SQL, the engine can be extended to support protocol-oriented connectors. Below are designs for MQTT, POP3, and SMTP that integrate cleanly with the existing command() shape and recordset output.
-
-These are not enabled in the current build; they’re sketched to guide implementation and configuration. If you want, I can wire these up next.
+MQTT and POP3 are not currently implemented. The following sketches are ideas for future connectors; IMAP and SMTP are already supported as described above.
 
 ### MQTT
 
@@ -194,7 +182,7 @@ Command shapes (WBPL-expanded JSON):
 ```
 
 Returned rows
-- publish: `{ affectedRows: 1, rows: [{ status: "ok" }], fields: [{ name: "status" }] }`
+- publish: `{ affectedRows: 1, rows: [{ status: "ok" }], fields: ["status"] }`
 - fetch: one row per message: `{ topic, payload, qos, retain, ts }`
 
 Notes
@@ -236,55 +224,11 @@ Returned rows
 Notes
 - POP3 is simple but limited (no folders, no server-side search). If you need richer filters and flags, prefer an IMAP connector instead.
 
-### SMTP (send mail)
-
-Use cases:
-- Send emails from forms/workflows
-
-Connector configuration (`connectors.json`):
-```
-{
-	"id": "mailer",
-	"name": "mailer",
-	"type": "smtp",
-	"host": "smtp.mail.example.com",
-	"port": 587,
-	"user": "smtp-user",
-	"password": "${@@smtpPass}",
-	"tls": true
-}
-```
-
-Command shape (WBPL-expanded JSON):
-```
-{
-	"from": "noreply@example.com",
-	"to": ["${@@email}"],
-	"cc": [],
-	"bcc": [],
-	"subject": "Welcome, ${@@name}!",
-	"text": "Plain text fallback",
-	"html": "<h1>Hello ${@@name}</h1>",
-	"attachments": [
-		{ "filename": "report.pdf", "content": "${@@reportBase64}", "encoding": "base64" }
-	]
-}
-```
-
-Returned rows
-- `{ affectedRows: 1, rows: [{ messageId, status: "sent" }], fields: [{ name: "messageId" }, { name: "status" }] }`
-
-Security considerations
-- Always prefer app passwords or token-based auth.
-- Rate-limit send actions; validate and sanitize user-provided addresses.
-- Avoid logging secrets; use WBPL placeholders to inject sensitive values from session or server-side config.
-
 Implementation notes (server)
 - Add new `type` handlers in `stwComponents/stwConnectors.js`:
 	- mqtt: connect once per connector (with reconnect), keep a small in-memory ring buffer per subscribed topic; support publish/fetch.
 	- pop3: create a short-lived connection per request or a small pool; implement list/get commands.
-	- smtp: create a per-request client; implement send.
-- Return `ISTWRecords` for uniform rendering, and honor per-content caching where safe (e.g., cache POP3 list for a few seconds).
+- Return `ISTWRecords` for uniform rendering.
 - For MQTT live updates, reuse the existing WebSocket to forward new messages to the browser.
 
 ## Other high-impact connectors
@@ -341,10 +285,8 @@ These options come up frequently in dashboards, integration hubs, and admin tool
 	- Actions: read range, append, update cell.
 	- Rows: cells to typed columns; headers first row.
 
-- IMAP (email)
-	- Why: richer than POP3; folders, flags, server-side search.
-	- Actions: list, search, get, flag.
-	- Rows: uid, folder, from, subject, date, flags.
+- IMAP enhancements
+	- Expand the existing list/get support with search and flags.
 
 - WebSocket/Server-Sent Events (SSE)
 	- Why: real-time feeds from services that expose sockets.
@@ -357,8 +299,8 @@ These options come up frequently in dashboards, integration hubs, and admin tool
 	- Rows: oid, value, type, ts.
 
 Priorities to consider
-- Tier 1 (most impact vs. effort): SMTP, Redis, Filesystem, GraphQL
+- Tier 1 (most impact vs. effort): Redis, Filesystem, GraphQL
 - Tier 2: MQTT, IMAP, S3, Elastic/OpenSearch
 - Tier 3: AMQP/NATS, Influx/Timescale, LDAP, Kafka, SNMP
 
-All map into ISTWRecords with WBPL-expanded commands and respect per-content cache settings. For real-time types (MQTT, WebSocket, AMQP/NATS), reuse the existing server WebSocket channel to push updates to the browser and keep a small in-memory buffer for initial render.
+These could map into ISTWRecords with WBPL-expanded commands. For real-time types (MQTT, WebSocket, AMQP/NATS), reuse the existing server WebSocket channel to push updates to the browser and keep a small in-memory buffer for initial render.

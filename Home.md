@@ -6,7 +6,7 @@
 
 The entire application is defined declaratively in a central **Webbase**. This architecture is built on three fundamental languages:
 
-1.  **[WBOL (Webbase Ontology Language)](https://github.com/spintheweb/webspinner/wiki/WBOL)**: The blueprint of the application. A JSON-based structure that defines all pages, content, APIs, their relationships, and their connectors.
+1.  **[WBOL (Webbase Ontology Language)](https://github.com/spintheweb/webspinner/wiki/WBOL)**: The XML blueprint of the application, defining its structure, content, and connector references.
 
 2.  **[WBLL (Webbase Layout Language)](https://github.com/spintheweb/webspinner/wiki/WBLL)**: The presentation language. A concise, domain-specific language (DSL) used within WBOL to define the HTML structure and interactive components.
 

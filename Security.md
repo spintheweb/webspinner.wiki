@@ -9,12 +9,7 @@ Security in Spin the Web encompasses both **authentication** and **authorization
 
 ## Authentication
 
-Spin the Web supports native authentication via:
-
-- **User/password pairs**
-- **Service-based credentials** (e.g., API tokens or external identity providers)
-
-Authenticated entities are assigned one or more roles.
+Spin the Web supports native authentication with user/password pairs. Authenticated users are assigned one or more roles.
 
 New usernames must contain at least four ASCII letters, digits, underscores or
 dots, or be an ASCII email address. Usernames are case-sensitive; `guest` and

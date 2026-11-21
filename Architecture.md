@@ -1,28 +1,28 @@
 # Webbase Structure
 
-Spin the Web defines these four basic elements: _content_, _page_, _area_ and _portal_. 
-
-These elements inherit from a base element that defines...
+Spin the Web defines four basic elements: _content_, _page_, _area_ and _portal_.
+They share element metadata such as an identifier, localized name, and visibility.
 
 ## Content
-A content defines what data it handles and how and where it is rendered, it 
+A content defines its data source and how and where it is rendered.
 
 ## Page
-A page aggregates contents
+A page aggregates contents.
 
 ## Area
-An area is like a folder, it organizes pages 
+An area organizes pages and other areas.
 
 ## Portal
-The portal is the root level area
+The portal is the root of the Webbase.
 
 ## Webbase Architecture and Runtime
 
 A web server (or container) running Spin the Web is responsible for managing a single webbase. The webbase is stored initially in a WBOL (Webbase Ontology Language) file, which is loaded into memory at server startup and converted into a JavaScript object graph. Alongside this object graph, an index is built to enable fast lookup of individual elements by their `uuid` or `slug` properties.
 
-To optimize performance, during the loading process, WBLL (Webbase Layout Language) layouts are not interpreted at runtime. Instead, they are transformed into JavaScript functions when the server starts or when layouts are updated. This approach eliminates the need to repeatedly parse or interpret WBLL, resulting in faster rendering and lower runtime overhead.
+WBLL (Webbase Layout Language) layouts are compiled into JavaScript functions when
+loaded or updated, then executed when content renders. Text and client-script
+contents use their layouts directly rather than compiling them as WBLL.
 
-This architecture ensures that even very large webbases can be efficiently managed, searched, and rendered, with minimal latency.
-
-> **Note:**  
-> A webbase is intended to change only during development, not in production. Once deployed, its structure and configuration should remain stable to ensure consistency and reliability.
+In deployed installations, project-managed Studio and Common webbaselets are
+protected from editing because updates overwrite them. See the
+[deployment documentation](https://github.com/spintheweb/webspinner/blob/main/deployment/README.md#developer-wbol-api).

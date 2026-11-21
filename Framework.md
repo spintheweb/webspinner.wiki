@@ -1,15 +1,11 @@
-Spin the web defines a language, an interpreter and a development environment.
+# Spin the Web framework
 
-The language, WBOL (Webbase DescriptionLanguage), describes webbases, webbases specify responses to requestes. WBOL handles contents In a REST router
+Spin the Web combines:
 
-The interpreter transforms requests 
+- [WBOL](./WBOL), the XML language that describes a Webbase.
+- Webspinner, the runtime that loads a Webbase and serves requests.
+- Studio, a Webbaselet for managing a Webbase, including its own elements.
 
-The environment is a webbase designed to manage webbases, including itself.
-
-## Layout
-The channel intent is to gather and provide information. The graphics need to be sober, sounds, stock images, videos, animations become annoying, 
-Use font icons, use colors to 
-Provide themes
-
-## Organizational chart
-Role definition 
+Layouts use [WBLL](./WBLL) where appropriate, and
+[WBPL](./WBPL-Webbase-Placeholder-Language) supplies dynamic values.
+See [Security](./Security) for authentication and roles.
