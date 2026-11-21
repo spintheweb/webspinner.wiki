@@ -11,7 +11,7 @@ When a client requests a URL, the Webspinner executes the following process:
 1. **Receives Request**: The Webspinner receives the incoming HTTP request from the client.
 2. **Consults the Webbase**: It navigates the hierarchical WBOL structure to find the resource (e.g., a `Page` or
    `Content` object) that matches the requested URL's slug.
-3. **Fetches Data**: It uses the `connector` (connector name) and `command` properties of the matched WBOL object to fetch
+3. **Fetches Data**: It uses the `connector` (connector ID) and `command` properties of the matched WBOL object to fetch
    and shape the necessary data.
 4. **Renders Layout**: It takes the `layout` string (written in [WBLL](./WBLL)) from the WBOL object and renders it.
    During this "spinning" process, it injects the fetched data using [WBPL](./WBPL-Webbase-Placeholder-Language).

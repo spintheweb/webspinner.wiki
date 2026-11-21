@@ -5,6 +5,7 @@ Contents connect to a configured connector and execute commands to retrieve or c
 ### Where connectors are defined
 
 - The runtime loads connector definitions from `./.data/connectors.json` at startup.
+- Root and LeadDeveloper can manage connector configurations; Node connectors are root-only. Developers can list available IDs and display names through `/wbol/connectors/names`.
 - The special `json` connector provides inline JSON data without an entry in `connectors.json`.
 - The built-in `wbol` connector accesses the WBOL API in-process using the current session.
 
@@ -12,8 +13,9 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 
 ```
 {
-	"name": "myApi",           // The connector used by contents
-	"type": "api",             // One of: json | api | mysql | postgres | mongodb | shell
+	"id": "myApi",             // Unique, immutable ID used by contents
+	"name": "myApi",           // Editable display name
+	"type": "api",             // One of: api | mysql | postgres | mssql | mongodb | node | imap | smtp
 	"host": "https://...",     // Base URL or hostname (by type)
 	"port": 443,                // Optional
 	"user": "...",             // For databases
@@ -22,6 +24,8 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 	"contentType": "application/json" // For APIs
 }
 ```
+
+WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
 
 ### Placeholder expansion (WBPL)
 
@@ -87,29 +91,28 @@ resource path; choice controls use the untransformed response.
 - usage: quick static/mock data without configuring a connector
 
 2) api (HTTP JSON API)
-- connector: name from `connectors.json` with `type: "api"`
+- connector: ID from `connectors.json` with `type: "api"`
 - command: JSONata expression executed against the fetched JSON payload
 - params: querystring built from `content.params` after WBPL expansion; appended to `host` as `?params`
 - headers: `Content-Type` uses the connector’s `contentType` or defaults to `application/json`
 - usage: read-only GET in current implementation; transform with JSONata (filtering, mapping, grouping)
 
 3) mysql (MySQL/MariaDB)
-- connector: name from `connectors.json` with `type: "mysql"`
+- connector: ID from `connectors.json` with `type: "mysql"`
 - command: SQL text after WBPL expansion (SELECT/INSERT/UPDATE/DELETE, etc.)
 - params: unused
 - connection: the runtime maintains the connection and auto-reconnects if it drops
 - usage: full read/write via SQL; `affectedRows` reflects DML result
 
-4) shell (External process)
-- connector: name from `connectors.json` with `type: "shell"`
-- executable: taken from `host` (preferred), or the `name` field
-- command: a shell command string after WBPL expansion
-- invocation: 
-	- If executable matches `bash|sh|zsh`, runs as: `<exec> -c "<command>"`
-	- If executable matches `powershell`, runs as: `powershell -NoProfile -Command "<command>"`
-- output parsing: stdout is parsed as JSON when possible; otherwise split into lines as rows. Stderr is surfaced when stdout is empty.
-- safety: `sudo` is explicitly blocked
-- usage: read/write/side effects depending on your script; take care with security
+4) node (External process)
+- connector: ID from `connectors.json` with `type: "node"`
+- host: with `DEPLOYED=true`, the absolute path to an administrator-provisioned launcher. With `DEPLOYED=false`, host is optional and ignored during execution. Only root can create, modify, or delete Node connector configurations through the API.
+- command: JavaScript after WBPL expansion; output JSON on stdout for structured rows, or plain text for one row per line.
+- WBPL treats braces and brackets containing placeholders as conditional syntax. Bind placeholder values outside JavaScript object and array literals, for example `const name = "@name"; console.log(JSON.stringify({ name }));`.
+- launcher contract: takes no arguments, reads the JavaScript from standard input, and runs Node using that input under the restricted OS account. It must preserve the working directory, forward stdout and stderr, and return Node's exit status.
+- deployed provisioning: configure OS permissions for the restricted account and launcher separately on each installation, including access to `./public` and any required network resources. Webspinner does not create the account or verify its permissions. A missing launcher is an error.
+- security: with `DEPLOYED=true`, scripts run with the launcher's OS permissions and a minimal environment. A launcher must enforce OS isolation; merely running `node` does not. With `DEPLOYED=false`, Node runs directly with Webspinner's OS permissions and full environment, including credentials; use this mode only in a trusted development environment. WBPL values become executable source, so do not insert untrusted values into code.
+- failures: a nonzero exit is reported as an error. In deployed mode, the connector also reports a missing launcher or a 30-second timeout; the launcher must manage its own child processes and termination. Development mode has no timeout.
 
 5) postgres, mongodb (Planned)
 - Placeholders exist in the codebase, but connections/queries are not wired up yet. Track future updates for support parity with MySQL.
@@ -118,7 +121,7 @@ resource path; choice controls use the untransformed response.
 
 - json/api use JSON/JSONata oriented commands and return structured rows for rendering.
 - mysql uses SQL; anything your database accepts will run once WBPL has substituted placeholders.
-- shell delegates to an external runtime; you control the effect. If the output is JSON, it’s mapped to rows and fields automatically.
+- node delegates JavaScript to the configured launcher. If the output is JSON, it is mapped to rows and fields automatically.
 
 ### Caching
 
@@ -133,13 +136,13 @@ resource path; choice controls use the untransformed response.
 - Reads: all supported types can return rows suitable for layouts.
 - Writes (insert/update/delete):
 	- MySQL: supported via SQL DML; `affectedRows` indicates what changed.
-	- Shell: possible, depends on your script’s behavior.
+	- Node: possible, depends on your script's behavior and OS permissions.
 	- API content queries use GET; WBLL action buttons can send write methods to a configured API endpoint.
 	- json: read-only.
 
 ### WBLL action buttons
 
-The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The connector argument names the configured connector. For MySQL, insert/update/delete use the command's SELECT source to identify the table and submit the matching form fields; `stwsubmit` executes its command. For an API connector, the command is an endpoint on the configured host and submitted fields are sent as a JSON body for write actions. Shell action commands run against the configured shell connector and must not contain WBPL placeholders. Search and filter use GET; write actions use PUT, PATCH, DELETE, or POST as appropriate and redirect to the destination with GET.
+The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The connector argument names the configured connector. For MySQL, insert/update/delete use the command's SELECT source to identify the table and submit the matching form fields; `stwsubmit` executes its command. For an API connector, the command is an endpoint on the configured host and submitted fields are sent as a JSON body for write actions. Node action commands run through the configured Node launcher and support WBPL placeholders. Search and filter use GET; write actions use PUT, PATCH, DELETE, or POST as appropriate and redirect to the destination with GET.
 
 ## Protocol connectors (proposed)
 
@@ -157,6 +160,7 @@ Use cases:
 Connector configuration (`connectors.json`):
 ```
 {
+	"id": "iot",
 	"name": "iot",
 	"type": "mqtt",
 	"host": "mqtt://broker.example.com:1883",
@@ -204,6 +208,7 @@ Use cases:
 Connector configuration (`connectors.json`):
 ```
 {
+	"id": "inbox",
 	"name": "inbox",
 	"type": "pop3",
 	"host": "pop.mail.example.com",
@@ -239,6 +244,7 @@ Use cases:
 Connector configuration (`connectors.json`):
 ```
 {
+	"id": "mailer",
 	"name": "mailer",
 	"type": "smtp",
 	"host": "smtp.mail.example.com",
