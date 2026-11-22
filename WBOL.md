@@ -13,6 +13,7 @@ content, and data bindings. Webspinner loads it into an element tree.
 
 Elements have a `uuid` and a localized `name`; each name's `text` specifies
 `xml:lang` and a URL `slug`. A `children` element contains nested elements.
+Slugs may contain hyphens and periods; Studio preserves them when saving edits.
 Visibility can be granted to roles through `visibility` and `role` elements.
 Contents specify a `type`, an optional `section`, localized `layout` text, and
 optionally a `query` whose `connector` is a connector ID. Depending on the content
