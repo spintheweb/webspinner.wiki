@@ -71,10 +71,6 @@ Spin the Web Studio enhances WBOL portal management with the following capabilit
 
 - Edit content directly from the rendered web page
 
-### Version Control
-
-- Native Git integration for tracking changes and collaboration
-
 ---
 
 Spin the Web Studio bridges the gap between raw WBOL editing and scalable portal development. It empowers teams to manage complexity without sacrificing modularity.

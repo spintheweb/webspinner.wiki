@@ -197,48 +197,26 @@ The visibility of one element must never be inferred from the visibility of anot
 
 ---
 
-### 9.3.7 Programmatic Visibility
+### 9.3.7 WBLL Content Visibility Setting
 
-Content Elements provide an additional visibility setting that may be controlled programmatically.
-
-Example:
-
-```js
-content.visible = true;
-```
-
-```js
-content.visible = false;
-```
-
-Programmatic visibility takes precedence over RBV and may explicitly override the visibility determined through role evaluation.
-
-Examples:
+A Content Element's WBLL layout can use the `visible` setting in `\s()` to
+suppress its output:
 
 ```text
-RBV = Visible
-visible = true
-
-Result: Visible
+\s('visible="false"')
 ```
+
+WBPL placeholders in the setting can make the value depend on the content or
+session data:
 
 ```text
-RBV = Visible
-visible = false
-
-Result: Not Visible
+\s('visible="@@showContent"')
 ```
 
-```text
-RBV = Not Visible
-visible = true
-
-Result: Visible
-```
-
-Programmatic visibility is intended for situations where visibility depends on business rules, workflow state, application state, or user interaction.
-
-RBV determines the default visibility of an element. Programmatic visibility allows application logic to override that result when necessary.
+This setting does not override RBV. RBV is checked first, so `visible="true"`
+does not grant access to a Content Element that the session's roles cannot see.
+When RBV permits the request, `visible="false"` suppresses the Content response;
+`visible="true"` leaves it eligible for normal rendering.
 
 ---
 
@@ -322,8 +300,8 @@ Its principal characteristics are:
 - Visibility may be determined locally or inherited from ancestor elements.
 - Multiple roles are evaluated using positive visibility aggregation.
 - A visible Page does not imply visible Content Elements.
-- Content Elements support programmatic visibility overrides.
-- Programmatic visibility takes precedence over RBV.
+- A Content Element's WBLL `\s()` setting may suppress its output.
+- WBLL visibility settings do not override RBV.
 - Every Content request performs its own visibility resolution.
 - A visible Page may legitimately contain no visible Content Elements.
 
