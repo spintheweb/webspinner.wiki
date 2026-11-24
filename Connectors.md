@@ -27,6 +27,8 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 
 WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
 
+SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authentication. The connection uses the Windows account running Webspinner and does not require `user` or `password`. Optionally set `"odbcDriver"` to the installed ODBC driver name; it defaults to `ODBC Driver 18 for SQL Server`. The local Windows-auth path trusts the server certificate.
+
 ### Placeholder expansion (WBPL)
 
 Before a command or params are sent to the connector, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
@@ -50,7 +52,8 @@ and `/proposal`. Actions: `b('.;stwsubmit;assistant;/chat')` (fields `uuid`, `me
 ### Built-in wbol connector
 
 The `parameters` attribute is a resource relative to `/wbol`, beginning with `/`;
-the query body is a JSONata expression applied to the response. For example:
+the query body is a JSONata expression applied to the response. The `$stwlogin`
+JSONata variable contains the current session's login name. For example:
 
 ```xml
 <query connector="wbol" parameters="/@uuid"><![CDATA[$]]></query>
