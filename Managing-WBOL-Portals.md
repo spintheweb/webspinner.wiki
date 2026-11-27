@@ -27,6 +27,16 @@ Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
 
 Spin the Web Studio enhances WBOL portal management with the following capabilities:
 
+Drag the vertical splitbars to resize the Studio side panels. The splitbars also
+support the arrow keys (hold Shift for larger steps), Home, and End. Panels have
+a 20rem minimum width; on narrow windows, Studio hides the right panel first
+and restores it when space is available. Empty panels and their splitbars
+collapse until content is added.
+
+Element editors are modeless, so several can remain open at once. Lock and
+unlock changes are reflected in the Webbase tree for connected users. Content
+rendering errors appear in a modal dialog.
+
 ### Webbase Explorer
 
 - Tree-based navigation of the portal structure
@@ -53,7 +63,9 @@ Spin the Web Studio enhances WBOL portal management with the following capabilit
 
 ### Find and Replace
 
-- Search and batch-edit across WBOL fragments
+- Search editable element fields in the current language, with optional regular
+  expressions, case matching, and whole-word matching. Select a result to open
+  its editor.
 
 ### Authorization Management
 

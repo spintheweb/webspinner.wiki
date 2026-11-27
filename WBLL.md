@@ -96,6 +96,12 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
 
 ### Common Directives
 
+- **m('format;name;value')**
+  Renders a multiline field. An empty format or `textarea` uses a plain textarea;
+  `wysiwyg` uses Summernote; `javascript`, `html`, and `css` use Ace in the
+  corresponding language mode. Other formats are rejected. The field name and
+  value may be omitted to use the current field.
+
 - **\s(options)**  
   Sets content-level options.  
   Example options:  

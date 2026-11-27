@@ -17,8 +17,8 @@ cannot apply changes.
 
 A developer selects an element and explicitly consents to sharing its context
 before asking a question or requesting an edit. The model can propose a limited
-set of changes to that existing element: its name or slug, a page's keywords
-or description, or a content's query or localized layout. Webspinner validates
+set of changes to that existing element: its name or slug, a page's description,
+or a content's query or localized layout. Webspinner validates
 the proposal, checks that the source has not changed, and shows the proposed
 changes for review. Only the developer's explicit **Apply proposal** action
 applies them.

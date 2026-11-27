@@ -3,8 +3,23 @@
 Spin the Web defines four basic elements: _content_, _page_, _area_ and _portal_.
 They share element metadata such as an identifier, localized name, and visibility.
 
+Think of a Portal as a book: Areas are chapters, nested Areas are subchapters,
+Pages are pages, and Contents are the paragraphs or sections within them. The
+analogy describes the hierarchy; a Content can also be a data-driven or
+interactive component, not just text.
+
 ## Content
-A content defines its data source and how and where it is rendered.
+A Content is a self-contained, addressable component that provides one piece of
+a page's information or functionality. It may display data, collect input,
+provide navigation, or support an action; it is not necessarily a paragraph or
+block of text.
+
+For data-backed Content, WBOL defines the component type, connector, query or
+command, parameters, and localized WBLL layout. Webspinner retrieves the data
+and renders it using the appropriate component, such as a table, form, tree, or
+calendar. The section, sequence, and optional CSS class determine where and how
+it appears on the page. Other Content types, such as static text, client
+scripts, or shortcuts, need not use a data query.
 
 ## Page
 A page aggregates contents.
