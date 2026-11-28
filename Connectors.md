@@ -27,7 +27,7 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 
 WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
 
-SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authentication. The connection uses the Windows account running Webspinner and does not require `user` or `password`. Optionally set `"odbcDriver"` to the installed ODBC driver name; it defaults to `ODBC Driver 18 for SQL Server`. The local Windows-auth path trusts the server certificate.
+SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authentication. The connection uses the Windows account running Webspinner and does not require `user` or `password`. Optionally set `"odbcDriver"` to the installed ODBC driver name; it defaults to `ODBC Driver 18 for SQL Server`. The local Windows-auth path trusts the server certificate. The standard Docker image omits the native addon needed for integrated authentication; SQL Server username/password connections remain available.
 
 ### Placeholder expansion (WBPL)
 
