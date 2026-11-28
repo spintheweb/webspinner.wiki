@@ -210,7 +210,7 @@ WBPL placeholders in the setting can make the value depend on the content or
 session data:
 
 ```text
-\s('visible="@@showContent"')
+\s('visible="@@showcontent"')
 ```
 
 This setting does not override RBV. RBV is checked first, so `visible="true"`

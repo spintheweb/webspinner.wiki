@@ -15,6 +15,13 @@ WBPL uses special prefixes to denote placeholders:
 These placeholders can be used as the content of an element or as the value of an HTML attribute, as seen in
 `\a('alt="logo @@altezza"')`.
 
+Placeholder names are stored and matched in lowercase, regardless of the case
+used in field names, request parameters, cookies, or WBPL references. Values
+retain their original case. Names that differ only by case identify the same
+placeholder.
+
+The `@@stwrows` placeholder contains the number of records returned by the connector. It is available when evaluating content settings such as `header` and `nodata`, and in List layouts, including the `rows` setting.
+
 -
   - Placeholders are sequences matching: (@{1,2}[a-zA-Z0-9_$.]*[a-zA-Z0-9_]), e.g., @$user, @@email.to, @@role,
     @_status. Single @ placeholders reference querystring parameters or cookies--to distinguish the two I use @_ for cookies.

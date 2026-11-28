@@ -28,7 +28,7 @@ Let's apply the following WBLL:
 
 ```
 \s('caption="Products" header="This is a list of products" rows="20" nodata="The list is empty" ')
-l('Code')a('/product')p('code;@@fCode')f
+l('Code')a('/product')p('code;@@fcode')f
 l('Description')f
 l('Price')\a('style="text-align:right"')f('€ #,##0.00')
 l('Image')i\a('height="2rem"')
@@ -54,10 +54,10 @@ This WBLL snippet defines the layout and behavior of a table displaying product 
   - `rows="20"`: Enables pagination, showing 20 rows per page.
   - `nodata="The list is empty"`: Displays this message if there are no rows.
 
-- **l('Code')a('/product')p('code;@@fCode')f**  
+- **l('Code')a('/product')p('code;@@fcode')f**
   - `l('Code')`: Defines a column labeled "Code".
   - `a('/product')`: Makes the cell a link to `/product`.
-  - `p('code;@@fCode')`: Appends the query parameter `code` with the value of `fCode` from the data row.
+  - `p('code;@@fcode')`: Appends the query parameter `code` with the value of `fCode` from the data row.
   - `f`: Fills the cell with the value of `fCode`.
 
 - **l('Description')f**  
@@ -96,10 +96,19 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
 
 ### Common Directives
 
+- **j('code') or j**
+  Emits JavaScript for the client to load after the content is inserted. Code
+  supports WBPL placeholders and preserves line breaks; escape a literal `@`
+  as `\@`. Escape a JavaScript quote immediately followed by `)` as `\')`
+  so it is not mistaken for the end of the WBLL argument. With no code, `j`
+  consumes the current field as JavaScript. In tables, scripts are emitted for
+  data rows, not the header or footer.
+
 - **m('format;name;value')**
   Renders a multiline field. An empty format or `textarea` uses a plain textarea;
-  `wysiwyg` uses Summernote; `javascript`, `html`, and `css` use Ace in the
-  corresponding language mode. Other formats are rejected. The field name and
+  `wysiwyg` uses Quill; `javascript`, `html`, and `css` use Ace in the
+  corresponding language mode, following the system light/dark preference.
+  Other formats are rejected. The field name and
   value may be omitted to use the current field.
 
 - **\s(options)**  
@@ -182,12 +191,12 @@ A future objective for WBLL is to adopt a more JavaScript-like function syntax f
 
 **Current Syntax:**
 ```
-l('Code')a('/product')p('code;@@fCode')f
+l('Code')a('/product')p('code;@@fcode')f
 ```
 
 **Planned Syntax:**
 ```
-l("Code")a("/product")p("code", "@@fCode")f
+l("Code")a("/product")p("code", "@@fcode")f
 ```
 
 The planned syntax improves readability and aligns WBLL more closely with common programming language conventions, making it easier to learn and use.

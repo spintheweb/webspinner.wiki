@@ -33,6 +33,7 @@ SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authe
 
 Before a command or params are sent to the connector, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
 `@@stwlanguage` is the current session language.
+`@@stwdefaultlanguage` is always the first configured portal language.
 
 ### Return shape
 
@@ -155,8 +156,8 @@ Connector configuration (`connectors.json`):
 	"name": "iot",
 	"type": "mqtt",
 	"host": "mqtt://broker.example.com:1883",
-	"user": "${@@mqttUser}",
-	"password": "${@@mqttPass}",
+	"user": "${@@mqttuser}",
+	"password": "${@@mqttpass}",
 	"clientId": "stw-${@session}",
 	"qos": 0,
 	"retain": true
@@ -168,8 +169,8 @@ Command shapes (WBPL-expanded JSON):
 ```
 {
 	"action": "publish",
-	"topic": "devices/${@@deviceId}/cmd",
-	"payload": { "mode": "eco", "target": ${@@targetTemp} },
+	"topic": "devices/${@@deviceid}/cmd",
+	"payload": { "mode": "eco", "target": ${@@targettemp} },
 	"qos": 1,
 	"retain": false
 }
@@ -205,7 +206,7 @@ Connector configuration (`connectors.json`):
 	"host": "pop.mail.example.com",
 	"port": 995,
 	"user": "user@example.com",
-	"password": "${@@appPassword}",
+	"password": "${@@apppassword}",
 	"tls": true
 }
 ```

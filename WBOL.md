@@ -19,6 +19,26 @@ Contents specify a `type`, an optional `section`, localized `layout` text, and
 optionally a `query` whose `connector` is a connector ID. Depending on the content
 type, layouts contain [WBLL](./WBLL), text, or code.
 
+If a content fails to load or render, other contents continue loading.
+Non-developers do not see the failed content; developers see an error content
+in its place. Its heading links the failed content's full path to its Studio
+editor. The error message is visible, and the content's JSON is in a collapsed
+definition section. The definition contains the content's subtype, name, slug,
+description, CSS class, section, sequence, connector, query, parameters, layout,
+and content type. Localized values follow the session language and fallback rules.
+Errors are also logged on the server.
+
+## Languages
+
+The portal's `langs` attribute lists its supported languages; the first is
+`@@stwdefaultlanguage`. A new session selects the first supported language in
+the user's preferences, or the default if none match. `@@stwlanguage` holds the
+selected language, which a `Languages` content can change.
+
+Localized properties use the selected language when available, then the
+default language, then the first available translation. WBOL API callers can
+request `fallback=false` when editing localized metadata.
+
 ## Example
 
 ```xml
