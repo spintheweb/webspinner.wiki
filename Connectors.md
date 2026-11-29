@@ -83,6 +83,8 @@ treats braces and brackets containing placeholders as conditional syntax:
 
 The tree is role-filtered. Developer responses contain locale maps, while SEO-only
 responses contain localized strings. The example above targets developer responses.
+Elements and Studio search results include an `icon` Font Awesome name derived
+from their type or content subtype. It is read-only and omits the `fa-` prefix.
 For action buttons and WBLL choice controls, the `wbol` command remains a
 resource path; choice controls use the untransformed response.
 
