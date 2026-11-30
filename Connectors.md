@@ -54,7 +54,16 @@ and `/proposal`. Actions: `b('.;stwsubmit;assistant;/chat')` (fields `uuid`, `me
 
 The `parameters` attribute is a resource relative to `/wbol`, beginning with `/`;
 the query body is a JSONata expression applied to the response. The `$stwlogin`
-JSONata variable contains the current session's login name. For example:
+JSONata variable contains the current session's login name.
+
+The `/session` resource returns the current session's effective `roles`, including
+implied roles. It is available to every session, including guests. For example:
+
+```xml
+<query connector="wbol" parameters="/session"><![CDATA[$]]></query>
+```
+
+To query an element:
 
 ```xml
 <query connector="wbol" parameters="/@uuid"><![CDATA[$]]></query>

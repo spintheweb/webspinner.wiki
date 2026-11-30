@@ -13,11 +13,64 @@ content, and data bindings. Webspinner loads it into an element tree.
 
 Elements have a `uuid` and a localized `name`; each name's `text` specifies
 `xml:lang` and a URL `slug`. A `children` element contains nested elements.
+Webbaselets can also include a localized `description` of their purpose.
+Generate identifiers with `newId()`: they use a lowercase type prefix (`w`
+for a webbase, `a` for an area or webbaselet, `p` for a page, and `c` for
+content) followed by 22 base62 digits. References must use the generated identifier.
 Slugs may contain hyphens and periods; Studio preserves them when saving edits.
 Visibility can be granted to roles through `visibility` and `role` elements.
+Content options may also contain a `visibility` element after their localized
+text and before nested options. An option inherits from its containing content,
+or from its parent option for nested menus, when no session role is assigned
+locally. Matching role grants are combined positively. An option cannot make
+its content or referenced element visible; those retain their own visibility
+checks. In Studio, LeadDevelopers and root can edit option visibility in the
+Options tab.
+The WBOL API returns transient option IDs; retain them when replacing options
+so existing visibility assignments remain associated with the same options.
 Contents specify a `type`, an optional `section`, localized `layout` text, and
 optionally a `query` whose `connector` is a connector ID. Depending on the content
 type, layouts contain [WBLL](./WBLL), text, or code.
+
+## Linked webbaselets
+
+A webbase, area or webbaselet can include a separate webbaselet in its
+`children`:
+
+```xml
+<webbaselet uuid="a5SgchgDWf1i2qYfrfoON4h" src="https://example.org/bpms.wbol"/>
+```
+
+The UUID must match the referenced webbaselet. `src` is a local path relative
+to the containing file or an HTTPS URL; relative links in HTTPS sources resolve
+against that source URL. Webspinner loads links before accepting requests and
+logs and skips unavailable, structurally invalid, duplicate or recursive links.
+Loading performs structural checks, not full XSD validation. The
+reference remains in the containing file. Only link trusted sources: webbaselets
+can contain executable content.
+
+For HTTPS links, a local `.wbol` file with the same root UUID beside the
+containing file takes precedence over the remote source. Saving changes to an
+HTTPS webbaselet creates a local `<uuid>.wbol` there if no local copy exists;
+upload it to the remote source manually if desired. Remove or replace the
+local copy to use the remote version again. Local linked files are saved in
+place. Webbase save checks for external modifications before writing.
+
+Linked webbaselets are read-only until a LeadDeveloper or root approves
+development in Studio. Developers can inspect elements visible to their roles
+before approval. Approval applies to all developers and is stored in
+`<webbase-file>.forks.json` beside the webbase; keep this file with the webbase
+when moving the installation. Nested linked webbaselets require separate
+approval. Approval is tied to the linked UUID and resolved source. Inline
+webbaselets and the project-managed Studio and Common webbaselets are not
+subject to this approval.
+
+Studio disallows moving ordinary elements across linked-file boundaries.
+Moving or deleting a linked root changes only its reference; it does not
+delete the source file. Moving an HTTPS link to a different source directory
+copies an existing local override there so it remains effective after restart.
+The webbase's `mainpage` must still reference a page defined in the webbase
+document itself.
 
 If a content fails to load or render, other contents continue loading.
 Non-developers do not see the failed content; developers see an error content
@@ -43,13 +96,13 @@ request `fallback=false` when editing localized metadata.
 
 ```xml
 <webbaselet xmlns="https://spintheweb.org/schemas/wbol.xsd"
-    uuid="aExample" langs="en" version="1.0">
+    uuid="a2IhIdHdDH4OdMbMkILjdA8" langs="en" version="1.0">
   <name><text xml:lang="en" slug="example">Example</text></name>
   <children>
-    <page uuid="pHome" origin="aExample">
+    <page uuid="p6niodscfsUA1quUVMZQdx1" origin="a2IhIdHdDH4OdMbMkILjdA8">
       <name><text xml:lang="en" slug="home">Home</text></name>
       <children>
-        <content uuid="cWelcome" origin="aExample" type="text" section="main">
+        <content uuid="c6eqU3Mv8gxMIFmKuElFDBD" origin="a2IhIdHdDH4OdMbMkILjdA8" type="text" section="main">
           <name><text xml:lang="en" slug="welcome">Welcome</text></name>
           <layout><text xml:lang="en"><![CDATA[Welcome]]></text></layout>
         </content>

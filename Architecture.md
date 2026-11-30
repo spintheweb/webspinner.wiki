@@ -38,6 +38,12 @@ WBLL (Webbase Layout Language) layouts are compiled into JavaScript functions wh
 loaded or updated, then executed when content renders. Text and client-script
 contents use their layouts directly rather than compiling them as WBLL.
 
+Studio's JavaScript and stylesheet are contents of its webbaselet. The shared
+client loads them for authorized Studio users, waiting for the script before
+processing Studio content; the stylesheet is loaded on Studio pages. Clientside
+and style contents can also be requested as visibility-protected JavaScript and
+CSS resources.
+
 In deployed installations, project-managed Studio and Common webbaselets are
 protected from editing because updates overwrite them. See the
 [deployment documentation](https://github.com/spintheweb/webspinner/blob/main/deployment/README.md#developer-wbol-api).

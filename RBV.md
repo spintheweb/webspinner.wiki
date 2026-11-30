@@ -6,6 +6,9 @@ Spin the Web implements a security model based on **Role-Based Visibility (RBV)*
 
 RBV determines whether an element is visible within the context of a session. Visibility controls whether an element may be delivered to the client and therefore whether it effectively exists from the perspective of the current session.
 
+The visibility principle is to omit unauthorized elements and actions rather
+than alert users to their denial. Operational errors remain reportable.
+
 Throughout this section, the term *element* refers to any instance derived from `STWElement`, including:
 
 - Portal
@@ -164,6 +167,12 @@ A role assigned the value `false` does not override visibility granted by anothe
 ### 9.3.6 Independent Visibility of Elements
 
 Visibility is evaluated independently for every element. The visibility of a Page does not imply the visibility of its Content Elements.
+
+Content options may also define role assignments. An option inherits from its
+content, or its parent option in a nested menu, when no session role matches a
+local assignment. A hidden parent option hides its descendants. Option
+visibility controls the choice, not access to its referenced element: the
+referenced element must independently be visible.
 
 Consider:
 
