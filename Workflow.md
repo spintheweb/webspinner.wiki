@@ -1,14 +1,14 @@
-| Client                           | Action                                  | Server                                 |
-|----------------------------------------|-----------------------------------------|---------------------------------------------|
-| Initial user request                   | → Requests page                         | Returns HTML page template with onload script. |
-|                                         |                                         | HTML template includes onload script             |
-| Execute onload    | Establishes WebSocket connection | Upgrade from HTTP to WebSocket. Send via websocket the contents that should be requested |
-|                                         |                                         | Sends list of contents to request via WebSocket   |
-| Request resolves to page or content    | Sends HEAD request via WebSocket        | Responds with initial data                  |
-| Interacts with UI (e.g., clicks)       | Sends PATCH/PUT/GET via WebSocket       | Processes request, updates state            |
-| Receives PATCH/PUT/GET response        | Updates DOM dynamically                 | Sends updated content/data                  |
-| Requests modal/dialog                  | Sends request for modal via WebSocket   | Sends modal HTML/data                       |
-| Loads dynamic articles/scripts         | Requests missing content via WebSocket  | Sends article/script content                |
-| Submits form/data                      | Sends form data via WebSocket           | Validates, saves, responds                  |
-| Receives confirmation/error            | Displays feedback to user               | Sends confirmation/error message            |
-| Requests page or content               | Sends request for page or content       | Sends requested page/content                |
+# Request workflow
+
+| Step | Client | Webspinner |
+| --- | --- | --- |
+| Page request | Requests a portal, area or page over HTTP. | Checks visibility and serves the resolved page template, or redirects to the home page. |
+| Initial contents | Opens a WebSocket and sends a `HEAD` message identifying the page. | Sends authorization information and rendered visible, sectioned contents from the page and its applicable ancestors. |
+| Content update | Sends a WebSocket `PATCH` message for a content or page. | Renders and sends the requested visible content updates. |
+| Dialog or embedded content | Requests the content over the WebSocket. | Returns the rendered content for insertion in the requested location. |
+| Form action | Sends an HTTP request with a signed action token and submitted fields. | Verifies the action and executes it; the client handles the result and normally navigates to the destination. |
+
+Search and filter actions use HTTP GET; insert, update and delete use PUT,
+PATCH and DELETE respectively; submit and authentication actions use POST.
+WebSocket `HEAD` and `PATCH` are message methods, not HTTP form methods.
+See [Responses](./Spin-the-Web-response) and [Connectors](./Connectors).

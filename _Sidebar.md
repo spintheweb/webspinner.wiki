@@ -1,21 +1,33 @@
-Spin the Web defines an ontology for describing web portals: **WBOL** (Webbase Ontology Language). The **Webspinner** interprets WBOL on the server and brings portals to life in response to user requests.
+## Overview
 
-### 1. Introduction
-* [Why Spin the Web](Introduction)
+- [Home](Home)
+- [Preface](Preface)
+- [Introduction](Introduction)
+- [Framework](Framework)
+- [Webbase structure](Architecture)
+- [Contents](Contents)
 
-### 2. WBOL
-* [Spin the Web Elements](WBOL-elements)
-* [Role-Based Visibility](RBV)
-* [Localization](WBOL#multilingual-support)
-* [Connectors](Connectors)
+## Runtime
 
-### 3. Webbases
-* [Webbase Structure](Architecture)
+- [Webspinner engine](The-Webspinner-Engine)
+- [Request workflow](Workflow)
+- [Responses](Spin-the-Web-response)
+- [Connectors](Connectors)
 
-### 4. Spin the Web Studio
-* [Managing WBOL Portals](Managing-WBOL-Portals)
+## Languages
 
-### 5. Agentic AI
-* [Generating WBOL Fragments](Agentic-AI)
+- [WBOL reference](WBOL)
+- [WBOL overview](WBOL-Webbase-Ontology-Language)
+- [WBOL elements](WBOL-elements)
+- [Localization](WBOL#languages)
+- [WBLL guide](WBLL)
+- [WBLL overview](WBLL-Webbase-Layout-Language)
+- [WBLL parser](WBLL2)
+- [WBPL placeholders](WBPL-Webbase-Placeholder-Language)
 
-In the agentic role, AI invites the Webspinner to return WBOL fragments and metadata describing their intent alongside the human-facing response.
+## Access and management
+
+- [Security](Security)
+- [Role-based visibility](RBV)
+- [Studio and portal management](Managing-WBOL-Portals)
+- [Studio Assistant and agentic AI](Agentic-AI)

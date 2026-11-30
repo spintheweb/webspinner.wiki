@@ -1,30 +1,16 @@
-![status: work in progress](https://img.shields.io/badge/status-WIP-yellow)
+# Spin the Web
 
-# Welcome to the Spin the Web Wiki!
+Spin the Web describes portals in a Webbase and serves them using Webspinner,
+a Node.js runtime. A Webbase organizes pages and contents, their visibility,
+localization, presentation and data connections.
 
-**Spin the Web** is a framework for building data-driven, dynamic web applications. The core philosophy is centered around a server-side engine, the **Webspinner**, which functions like a "server-side webbrowser." It dynamically "spins" pages and content for the client, much like a spider spins a web.
+- [WBOL](./WBOL) defines the Webbase and its elements in XML.
+- [WBLL](./WBLL) defines layouts for supported content types.
+- [WBPL](./WBPL-Webbase-Placeholder-Language) substitutes request, session and
+  record values in queries and layouts.
+- [Connectors](./Connectors) provide access to data and services.
+- [Studio](./Managing-WBOL-Portals) provides a browser interface for managing
+  a Webbase when development access is enabled.
 
-The entire application is defined declaratively in a central **Webbase**. This architecture is built on three fundamental languages:
-
-1.  **[WBOL (Webbase Ontology Language)](https://github.com/spintheweb/webspinner/wiki/WBOL)**: The XML blueprint of the application, defining its structure, content, and connector references.
-
-2.  **[WBLL (Webbase Layout Language)](https://github.com/spintheweb/webspinner/wiki/WBLL)**: The presentation language. A concise, domain-specific language (DSL) used within WBOL to define the HTML structure and interactive components.
-
-3.  **[WBPL (Webbase Placeholder Language)](./WBPL-Webbase-Placeholder-Language)**: The data-binding mechanism. A simple substitution language used within WBLL to inject dynamic data into the final rendered output.
-
-The **[Webspinner Engine](./The-Webspinner-Engine)** is the runtime that brings these concepts together, interpreting client requests and spinning the appropriate response from the Webbase.
-
-## Contents: Data-Aware Building Blocks
-
-The Internet fundamentally revolves around _accessing_ and _presenting_ data. Accessing involves querying data from sources, while presenting means communicating that data to requesters. Spin the Web builds on this concept through its central element: **content**. The framework addresses how contents are organized, protected, fed, rendered, and shared.
-
-## What is a Content?
-
-A **content** in Spin the Web is a fundamental data-aware component that encapsulates both data consumption and presentation logic. Each content defines:
-
-* **What data to consume** - Specific connectors and queries required
-* **How to render the data** - Presentation format and styling rules  
-* **Where to perform rendering** - Target location within the web application
-* **Data processing capabilities** - Can transform, manipulate, or process data before rendering, or delegate rendering to other contents
-
-Contents serve as the core building blocks of your application, seamlessly bridging raw data and user-facing presentation.
+Start with the [architecture](./Architecture) or the
+[request workflow](./Workflow). The sidebar links to the remaining pages.

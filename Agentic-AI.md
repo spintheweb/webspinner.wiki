@@ -1,16 +1,12 @@
 # Agentic AI in Spin the Web
 
-Artificial intelligence has a practical role in Spin the Web today and a
-broader role in the project's longer-term vision. The current implementation is
-an optional, local Studio assistant. The longer-term direction is to let agents
-work with structured portals under the same explicit authorization and
-operational controls as other users and tools. This direction is exploratory;
-it is not a description of features that are already available.
+The current implementation is an optional local Studio assistant. Broader
+agent access to structured portals is exploratory and is not implemented.
 
 ## Current use: the Studio Assistant
 
-The optional Spin the Web Assistant helps developers understand and make
-carefully scoped changes to a running Webbase. It uses a local Ollama model.
+The optional Spin the Web Assistant helps developers inspect and propose
+changes to a running Webbase. It uses a local Ollama model.
 For this integration, inference is local and Ollama's cloud features must be
 disabled. The assistant service itself has no access to Webbase files and
 cannot apply changes.

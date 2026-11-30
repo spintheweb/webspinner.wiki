@@ -3,10 +3,7 @@
 Spin the Web defines four basic elements: _content_, _page_, _area_ and _portal_.
 They share element metadata such as an identifier, localized name, and visibility.
 
-Think of a Portal as a book: Areas are chapters, nested Areas are subchapters,
-Pages are pages, and Contents are the paragraphs or sections within them. The
-analogy describes the hierarchy; a Content can also be a data-driven or
-interactive component, not just text.
+Webbaselets can group elements inline or link to separate WBOL sources.
 
 ## Content
 A Content is a self-contained, addressable component that provides one piece of
@@ -32,7 +29,9 @@ The portal is the root of the Webbase.
 
 ## Webbase Architecture and Runtime
 
-A web server (or container) running Spin the Web is responsible for managing a single webbase. The webbase is stored initially in a WBOL (Webbase Ontology Language) file, which is loaded into memory at server startup and converted into a JavaScript object graph. Alongside this object graph, an index is built to enable fast lookup of individual elements by their `uuid` or `slug` properties.
+Webspinner loads a WBOL file and its linked webbaselets into an in-memory
+element tree. An index supports UUID lookup; localized slug paths are resolved
+by traversing the hierarchy.
 
 WBLL (Webbase Layout Language) layouts are compiled into JavaScript functions when
 loaded or updated, then executed when content renders. Text and client-script
@@ -44,6 +43,7 @@ processing Studio content; the stylesheet is loaded on Studio pages. Clientside
 and style contents can also be requested as visibility-protected JavaScript and
 CSS resources.
 
-In deployed installations, project-managed Studio and Common webbaselets are
-protected from editing because updates overwrite them. See the
+Common is loaded at startup; Studio is loaded when `ALLOW_DEV=true`. In
+deployed installations, project-managed Studio and Common webbaselets are
+protected from editing because updates replace them. See the
 [deployment documentation](https://github.com/spintheweb/webspinner/blob/main/deployment/README.md#developer-wbol-api).

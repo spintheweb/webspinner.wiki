@@ -7,12 +7,12 @@ Contents retrieve structured data from various connectors. The associated WBLL t
 For example, given a content of type table, WBLL specifies:
 - The names of the columns
 - Column styles and formatting
-- Whether the table is editable, searchable, filterable, or orderable
-- Pagination options
+- Interactive controls such as links, inputs and action buttons
+- The maximum number of rows rendered
 - Messages to display when the table has no rows
 - The table caption, header, footer, if it is collapsible
 
-WBLL provides fine-grained control over the presentation and interactivity of contents. In the following sections, we will dive deeper into its syntax, features, and practical usage.
+The following sections describe syntax and examples.
 
 ## Example: A table content
 
@@ -30,14 +30,14 @@ Let's apply the following WBLL:
 \s('caption="Products" header="This is a list of products" rows="20" nodata="The list is empty" ')
 l('Code')a('/product')p('code;@@fcode')f
 l('Description')f
-l('Price')\a('style="text-align:right"')f('€ #,##0.00')
+l('Price')f('€ #,##0.00')
 l('Image')i\a('height="2rem"')
 ```
 
 ## Products
 This is a list of products
 |Code|Description|Price||
-|---|---|---:|---|
+|---|---|---|---|
 |[A001](/product?code=A001)|Rubber duck|€ 8.50|<img src="/media/products/A001.png" height="2rem">|
 |[A002](/product?code=A002)|Teddy bear|€ 13.00|<img src="/media/products/A002.png" height="2rem">|
 |[A003](/product?code=A003)|Barbie doll|€ 23.00|<img src="/media/products/A003.png" height="2rem">|
@@ -51,7 +51,7 @@ This WBLL snippet defines the layout and behavior of a table displaying product 
   Sets table-level options:
   - `caption="Products"`: Adds a caption above the table.
   - `header="This is a list of products"`: Adds a header above the table.
-  - `rows="20"`: Enables pagination, showing 20 rows per page.
+  - `rows="20"`: Limits the table to 20 rendered rows.
   - `nodata="The list is empty"`: Displays this message if there are no rows.
 
 - **l('Code')a('/product')p('code;@@fcode')f**
@@ -64,9 +64,8 @@ This WBLL snippet defines the layout and behavior of a table displaying product 
   - `l('Description')`: Defines a column labeled "Description".
   - `f`: Fills the cell with the value of `fDescription`.
 
-- **l('Price')\a('style="text-align:right"')f('€ #,##0.00')**  
+- **l('Price')f('€ #,##0.00')**
   - `l('Price')`: Defines a column labeled "Price".
-  - `\a('style="text-align:right"')`: Applies right-aligned text style to this column.
   - `f('€ #,##0.00')`: Formats the value of `fPrice` as currency with two decimals and a euro sign.
 
 - **l('Image')i\a('height="2rem"')**  
@@ -79,10 +78,11 @@ This WBLL snippet defines the layout and behavior of a table displaying product 
 This WBLL produces a table with four columns:
 1. **Code**: A clickable link to the product page, using the product code.
 2. **Description**: The product description.
-3. **Price**: The product price, right-aligned and formatted as currency.
+3. **Price**: The product price formatted as currency.
 4. **Image**: A product image, displayed at a fixed height.
 
-It also adds a caption, a header, paginates the results, and shows a custom message if there are no products.
+It also adds a caption and header, limits rendered rows, and sets a message for
+empty output.
 
 ---
 
@@ -119,8 +119,7 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `footer`: Content footer, i.e., `<footer></footer>` 
   - `nodata`: Message to display when there are no rows
   - `key`: Key field in the query of the content
-  - `rows`: Number of rows per page (pagination) 
-  - `cols`: Number of columns per page (pagination) 
+  - `rows`: Maximum number of rows rendered by a Table or List
 
 - **l('Label')**  
   Defines the label for a table column or field, i.e., `<th>Label</th>` or `<label>Label</label>`
@@ -148,7 +147,7 @@ Directives in WBLL are called **symbols** and come in two flavors:
 
 2. **Attribute symbols** (prefixed with a backslash, e.g., `\s`, `\a`, `\A`, `\n`, `\r`, `\t`):  
    These symbols focus on setting attributes or options for the content or its elements.  
-   - `\s`: Sets content-level or table-level options (caption, header, pagination, etc.).
+   - `\s`: Sets content-level or table-level options (caption, header, row limit, etc.).
    - `\a`: Adds HTML attributes or styles to the preceding symbol.
    - `\A`: Adds HTML attributes or styles to the start of the line symbol.
    - `\n`: Adds an end of line.
@@ -162,26 +161,21 @@ In the following sections, we will detail each symbol, starting with attribute s
 Directives can be chained to build up the behavior and appearance of each column or field. For example:
 
 ```
-l('Price')\a('style="text-align:right"')f('€ #,##0.00')
+l('Price')f('€ #,##0.00')
 ```
-This defines a "Price" column, right-aligns its content, and formats the value as currency.
+This defines a "Price" column and formats the value as currency.
 
-### Advanced Features
+### Content settings
 
-- **Editable, Searchable, Filterable, Orderable**  
-  Table or content options can specify if columns are editable, searchable, filterable, or orderable by adding the appropriate options in the `\s()` directive.
-
-- **Collapsible Sections**  
-  Use options like `collapsible="true"` in `\s()` to make sections collapsible.
-
-- **Custom Messages**  
-  Use `nodata` and similar options to customize messages for empty states.
+- Include `collapsible` in `\s()` to make the caption toggle its content.
+- Use `nodata` to specify a message when rendering produces no output.
 
 ---
 
 ## Planned Syntax Improvements (Future Objective)
 
-A future objective for WBLL is to adopt a more JavaScript-like function syntax for all symbols and directives. This would replace the current single-quote and semicolon–separated argument style with a more familiar and readable format:
+A proposed alternative would use JavaScript-like argument syntax instead of the
+current single-quoted, semicolon-separated form:
 
 - **Parentheses `()`** instead of `('...')`
 - **Comma `,` as the argument separator** instead of `;`
@@ -199,23 +193,5 @@ l('Code')a('/product')p('code;@@fcode')f
 l("Code")a("/product")p("code", "@@fcode")f
 ```
 
-The planned syntax improves readability and aligns WBLL more closely with common programming language conventions, making it easier to learn and use.
-
-### Benefits
-
-- **Familiarity:** Easier for developers with JavaScript experience to read and write WBLL.
-- **Clarity:** Comma-separated arguments and standard quoting reduce ambiguity.
-- **Consistency:** Aligns with modern coding standards and makes WBLL easier to document and maintain.
-
-### Migration
-
-This change will require:
-- Updates to the WBLL parser to support the new syntax.
-- Migration tools or guides for existing WBLL layouts.
-- Transitional support for both syntaxes during migration.
-
----
-
-> **Note:**  
-> This syntax improvement is a planned feature and not yet implemented. The current WBLL syntax remains as documented above. Watch this space for updates as the new syntax
+This syntax is not implemented; use the current form.
 

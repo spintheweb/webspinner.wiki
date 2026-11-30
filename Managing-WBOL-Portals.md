@@ -1,23 +1,28 @@
 # Managing WBOL Portals
 
-Spin the Web portals are authored in **WBOL** (Webbaselet Ontology Language), a modular format designed for clarity and version control. While WBOL files can be edited with any plain text editor, managing large portals can become complex. To address this, **Spin the Web Studio** provides a dedicated web interface for streamlined development.
+Spin the Web portals are authored in **WBOL** (Webbase Ontology Language).
+WBOL files can be edited as text or managed using Spin the Web Studio.
 
 ---
 
 ## WBOL Structure and Versioning
 
-WBOL supports **fragment linking**, allowing developers to compose portals from reusable units:
+WBOL supports inline and linked webbaselets:
 
 - A fragment may contain a single content item or an entire hierarchy of areas.
-- This modularity lends itself naturally to **version control**, especially with Git.
+- Separate WBOL files can be maintained in version control.
 
 ---
 
 ## Spin the Web Studio as a Webbaselet
 
-Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
+Studio is a project-managed webbaselet loaded when `ALLOW_DEV=true`. Common
+is also project-managed and is loaded at startup. Updates replace the bundled
+files; with `DEPLOYED=true`, Studio is hidden in the tree and both are
+read-only. Use `DEPLOYED=false` to develop these project webbaselets.
 
-- It becomes accessible to users assigned the `developer` role.
+- It is accessible to users with the `developer` or `seo` role when development
+  access is enabled.
 - Access is triggered by pressing `Alt+F12` while browsing the portal.
 - This integration allows developers to manage and evolve the portal directly from within its runtime environment.
 
@@ -25,7 +30,7 @@ Spin the Web Studio is itself a **webbaselet**, and can be added to any portal.
 
 ## Studio Features
 
-Spin the Web Studio enhances WBOL portal management with the following capabilities:
+Studio provides the following portal management features.
 
 Drag the vertical splitbars to resize the Studio side panels. The splitbars also
 support the arrow keys (hold Shift for larger steps), Home, and End. Panels have
@@ -44,7 +49,8 @@ another browser tab, the browser may require switching to that tab manually.
 A lock is released when its editor closes or its session ends. Deletions
 refresh connected Studio trees. Manually edited WBOL files are loaded when
 Webspinner restarts; restarting discards unsaved in-memory changes.
-Content rendering errors appear in a modal dialog.
+Content rendering errors are logged and shown in place to developers; other
+contents continue loading.
 
 ### Webbase Explorer
 
@@ -100,28 +106,9 @@ are retained when switching tabs and saved with the save icon; save requests are
 limited to 2 MiB. If a file has changed on disk since it was opened, reopen it
 before saving.
 
-### Data Connection Management
+### Search
 
-- Connection string configuration
-- Query language agnosticism
-- Preprocessor support (note: injection prevention is developer responsibility)
-
-### Roles and User Management
-
-- Role definitions aligned with organizational charts
-- Management levels for web operations
-
-### Element Management
-
-- Create, edit, and organize portal elements
-
-### Template Editing
-
-- Modify reusable templates across the portal
-
-### Find and Replace
-
-- Search editable element fields in the current language, with optional regular
+- Search accessible element fields in the current language, with optional regular
   expressions, case matching, and whole-word matching. Select a result to open
   its editor.
 
@@ -130,17 +117,9 @@ before saving.
 - Visual role-based visibility mapping
 - Identify which roles can access specific content
 
-### Language Management
-
-- Highlight missing translations
-- Support for multilingual and multinational configurations
-
-> Note: A site localized in English is not necessarily designed for the US market. Fiscal and legal requirements vary across English-speaking countries. Multinational sites address these distinctions.
-
 ### Direct Page Interaction
 
 - Edit content directly from the rendered web page
 
----
-
-Spin the Web Studio bridges the gap between raw WBOL editing and scalable portal development. It empowers teams to manage complexity without sacrificing modularity.
+Connector and role management are subject to the permissions described in
+[Connectors](./Connectors) and [Security](./Security).

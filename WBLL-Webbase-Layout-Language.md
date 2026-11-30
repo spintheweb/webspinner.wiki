@@ -17,6 +17,7 @@ The action determines the request method and behavior: search/filter use GET; in
 
 ## Data Integration
 
-WBLL uses [WBPL](./WBPL-Webbase-Placeholder-Language) to seamlessly integrate dynamic data into the rendered HTML.
+WBLL uses [WBPL](./WBPL-Webbase-Placeholder-Language) to substitute values
+from requests, sessions and records.
 
-For a detailed guide on all available symbols and advanced examples, see the main [WBLL](./WBLL) page.
+For a guide and examples, see [WBLL](./WBLL).

@@ -1,6 +1,6 @@
-## 9.3 Role-Based Visibility (RBV)
+# Role-Based Visibility (RBV)
 
-### 9.3.1 Overview
+## Overview
 
 Spin the Web implements a security model based on **Role-Based Visibility (RBV)**.
 
@@ -24,9 +24,9 @@ Visibility is evaluated independently for every element.
 
 ---
 
-### 9.3.2 Sessions and Roles
+## Sessions and Roles
 
-Every session has an associaed set of roles.
+Every session has an associated set of roles.
 
 When a visitor first enters a portal, the set of roles is initialized to **Guest**.
 
@@ -53,7 +53,7 @@ RBV evaluates visibility using the roles associated with the session.
 
 ---
 
-### 9.3.3 Requestable Elements
+## Requestable Elements
 
 All Spin the Web elements are independently requestable.
 
@@ -69,7 +69,7 @@ An invisible page or area redirects to the portal home page. Invisible content i
 
 ---
 
-### 9.3.4 Visibility Resolution
+## Visibility Resolution
 
 Every element independently resolves its visibility.
 
@@ -82,7 +82,8 @@ Visibility resolution follows the sequence below:
 
 #### Portal Home Page
 
-The Portal Home Page is always visible. This guarantees that every portal provides a universally accessible entry point. This exception applies only to the Portal Home Page itself. No assumptions are made about the visibility of any descendant elements.
+The Portal Home Page is always visible. Descendants still resolve their own
+visibility, and may inherit a grant from the home page.
 
 #### Local RBV Evaluation
 
@@ -107,7 +108,7 @@ If visibility cannot be resolved locally and no ancestor provides a visibility d
 
 ---
 
-### 9.3.5 Positive Visibility Aggregation
+## Positive Visibility Aggregation
 
 A session may possess multiple roles. When multiple matching visibility assignments are found, all of them participate in visibility resolution. Visibility is granted whenever at least one matching role grants visibility.
 
@@ -164,7 +165,7 @@ A role assigned the value `false` does not override visibility granted by anothe
 
 ---
 
-### 9.3.6 Independent Visibility of Elements
+## Independent Visibility of Elements
 
 Visibility is evaluated independently for every element. The visibility of a Page does not imply the visibility of its Content Elements.
 
@@ -177,7 +178,7 @@ referenced element must independently be visible.
 Consider:
 
 ```text
-Products Page            Visible to Guest
+Products Page            Visible to Guest and Editors
 
 ├── Product List         No RBV assignment
 ├── Product Editor       Visible to Editors
@@ -189,7 +190,7 @@ Guest session:
 ```text
 Products Page            Visible
 Product List             Visible (inherited)
-Product Editor           Not Visible
+Product Editor           Visible (inherited from the page)
 Search Panel             Visible (inherited)
 ```
 
@@ -202,11 +203,13 @@ Product Editor           Visible
 Search Panel             Visible
 ```
 
-The visibility of one element must never be inferred from the visibility of another. Each element performs its own visibility resolution before being delivered.
+The Editor-only assignment above does not match the guest role, so inheritance
+continues to the page. To restrict Product Editor, define a local rule for
+guest as well. Each element resolves visibility before delivery.
 
 ---
 
-### 9.3.7 WBLL Content Visibility Setting
+## WBLL Content Visibility Setting
 
 A Content Element's WBLL layout can use the `visible` setting in `\s()` to
 suppress its output:
@@ -229,25 +232,26 @@ When RBV permits the request, `visible="false"` suppresses the Content response;
 
 ---
 
-### 9.3.8 Page and Content Loading
+## Page and Content Loading
 
 Pages and Content Elements are evaluated independently.
 
-When a Page is requested and found visible, Web Spinner returns the page definition to the client.
-
-The page definition identifies the Content Elements that belong to the page. The client then requests those Content Elements asynchronously.
+When a Page is requested and found visible, Webspinner returns the HTML page
+template. The client then sends a WebSocket `HEAD` message; the server selects
+and sends the rendered visible, sectioned contents of the page and its
+applicable ancestors.
 
 Each Content request performs its own visibility resolution.
 
 ```text
 Request Page
     ├── Evaluate Page Visibility
-    └── Return Page Definition
-             ├── Request Content A
+    └── Return Page Template
+             ├── Render Content A
              │         └── Resolve Visibility
-             ├── Request Content B
+             ├── Render Content B
              │         └── Resolve Visibility
-             └── Request Content C
+             └── Render Content C
                        └── Resolve Visibility
 ```
 
@@ -260,7 +264,7 @@ Consequently, a visible Page may contain:
 
 ---
 
-### 9.3.9 Empty Visible Pages
+## Empty Visible Pages
 
 The visibility of a Page and the visibility of its Content Elements are independent concepts.
 
@@ -271,9 +275,9 @@ Example:
 ```text
 Portal Home Page
 
-├── Welcome Banner        visible = false
-├── News Feed             Editors only
-└── Admin Panel           Administrator only
+├── Welcome Banner        Guest = false
+├── News Feed             Guest = false
+└── Admin Panel           Guest = false
 ```
 
 Guest session:
@@ -296,7 +300,7 @@ This behaviour is valid and expected.
 
 ---
 
-### 9.3.10 Summary
+## Summary
 
 Role-Based Visibility (RBV) is the visibility model that underpins security in Spin the Web.
 
@@ -314,4 +318,4 @@ Its principal characteristics are:
 - Every Content request performs its own visibility resolution.
 - A visible Page may legitimately contain no visible Content Elements.
 
-RBV therefore provides a simple, hierarchical, and predictable mechanism for controlling the visibility of Spin the Web elements
+See [Security](./Security) for role management.

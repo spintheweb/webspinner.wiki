@@ -9,7 +9,7 @@ content, and data bindings. Webspinner loads it into an element tree.
 - `area` organizes pages and other areas.
 - `page` groups contents.
 - `content` defines a presentation, its section, and optionally a connector query.
-- `shortcut` refers to another element.
+  The `shortcut` content type refers to another element.
 
 Elements have a `uuid` and a localized `name`; each name's `text` specifies
 `xml:lang` and a URL `slug`. A `children` element contains nested elements.

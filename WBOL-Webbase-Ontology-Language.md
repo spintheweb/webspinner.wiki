@@ -1,6 +1,6 @@
 # WBOL: Webbase Ontology Language
 
-**WBOL** is the XML-based declarative blueprint for a Spin the Web application. It defines the application's structure,
+**WBOL** is the XML language for a Spin the Web application. It defines the application's structure,
 content, and behavior in a hierarchical model called the **Webbase**.
 
 ## Core Concepts
@@ -21,6 +21,6 @@ A typical WBOL element can contain the following properties:
 - `query`: The command and connector ID for data retrieval.
 - `layout`: Localized presentation, using [WBLL](./WBLL), text, or code depending on the content type.
 - `section`: Where the content is rendered on a page (e.g., `main`, `modal`).
-- `visibility`: Rules defining which users can see the content.
+- `visibility`: Role-based visibility rules.
 
 For a more detailed breakdown of the schema, see the main [WBOL](./WBOL) page.

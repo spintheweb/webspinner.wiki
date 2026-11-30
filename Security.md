@@ -23,11 +23,7 @@ When a portal is accessed, the requester is automatically treated as a **guest u
 - This role governs visibility for unauthenticated users.
 - Content not visible to `guest` returns an empty `204 No Content` response.
 
-This ensures safe default behavior and prevents metadata leakage.
-
----
-
-## Authorization: The Visibility Paradigm
+## Authorization: role-based visibility
 
 Authorization in Spin the Web is based on **visibility**. Content is either:
 
@@ -35,17 +31,19 @@ Authorization in Spin the Web is based on **visibility**. Content is either:
 - **Invisible content** → not delivered, returning `204 No Content`
 - **Invisible page or area** → redirected to the portal home page
 
-This paradigm simplifies access control and enforces privacy by design.
+The [RBV rules](./RBV) describe inheritance and how multiple roles interact.
 
 ### Role States
 
 Each role can be in one of three states:
 
 - `true` → explicitly granted
-- `false` → explicitly denied
+- `false` → an explicit non-grant for that role
 - `undefined` → inherited from parent elements
 
-Inheritance follows a recursive model from the content up to the site root.
+Matching role assignments are combined: a `true` grant for any session role
+allows visibility even if another matching role is `false`. If no session role
+matches, visibility is inherited from the parent.
 
 ### Role Assignment
 
@@ -54,13 +52,15 @@ Roles can be assigned to:
 - Individual contents
 - Pages
 - Areas
-- Entire site
+- The portal
 
-If no role is explicitly assigned, it inherits from its parent.
+If no session role matches an assignment, visibility is inherited from the parent.
 
 ### Default Role: Guest
 
-The `guest` role is automatically assigned to the portal home page and its contents. All other elements are invisible to users without the guest role unless explicitly made visible.
+New sessions have the `guest` role. The portal home page is always visible;
+its contents still resolve their own visibility and may inherit it. Other
+elements are visible only when their local or inherited rules grant access.
 
 ---
 
@@ -76,7 +76,7 @@ Spin the Web defines the following non-deletable roles:
 - `leaddeveloper`
 - `seo`
 
-You may define additional roles as needed. A good starting point is your organizational chart.
+Additional roles can be defined for a portal.
 
 The `administrator` role manages users and may assign any role except `root`, `developer`, `leaddeveloper`, and `seo`. LeadDeveloper users may manage `developer` and `seo` assignments; `root` may manage any role. LeadDeveloper and root can create, rename, and delete custom roles; predefined roles are excluded from the management list and cannot be renamed or deleted, but remain available in the role list for visibility assignment. Users with the `developer` role may edit elements whose effective `developer` visibility is true, including localized metadata, and view their explicit visibility rules. SEO users may edit only names, slugs, and descriptions on elements whose effective `seo` visibility is true. LeadDeveloper and root can change element RBV, but cannot assign visibility to `root` or `administrator`; replacing visibility preserves existing entries for those roles. Root and LeadDeveloper manage connector configurations, except Node connectors, which only root can create, modify, or remove. Developers can list connector names. At the portal level, only `root` is visible; other roles are denied unless an element below the portal explicitly grants visibility. LeadDeveloper and root can read and edit the portal through the WBOL API without changing its runtime visibility.
 

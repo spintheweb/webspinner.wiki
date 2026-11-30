@@ -1,10 +1,12 @@
 # Connectors
 
-Contents connect to a configured connector and execute commands to retrieve or change data. Placeholders and expressions are expanded before execution, so commands can be dynamic and context-aware.
+Contents can execute connector commands to retrieve or change data. Supported
+commands and parameters can use WBPL placeholders.
 
 ### Where connectors are defined
 
-- The runtime loads connector definitions from `./.data/connectors.json` at startup.
+- The runtime loads connector definitions from the file specified by
+  `CONNECTORS`, or `./.data/connectors.json` by default, at startup.
 - Root and LeadDeveloper can manage connector configurations; Node connectors are root-only. Developers can list available IDs and display names through `/wbol/connectors/names`.
 - The special `json` connector provides inline JSON data without an entry in `connectors.json`.
 - The built-in `wbol` connector accesses the WBOL API in-process using the current session.
@@ -31,7 +33,10 @@ SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authe
 
 ### Placeholder expansion (WBPL)
 
-Before a command or params are sent to the connector, placeholders are expanded with WBPL, using values from the session and current record(s). This lets you inject user/session variables, querystring, cookies, etc. Examples: `@@field`, `@param`, and computed expressions.
+Supported command and parameter values are expanded with WBPL using the
+available session and request values. For example, `@param` refers to a query
+parameter or cookie. The `json` connector parses its query as literal JSON and
+does not expand placeholders in it.
 `@@stwlanguage` is the current session language.
 `@@stwdefaultlanguage` is always the first configured portal language.
 
@@ -151,112 +156,23 @@ The WBLL button syntax is `b('url;action[;connector;command-or-args...]')`. The 
 
 ## Protocol connectors (proposed)
 
-MQTT and POP3 are not currently implemented. The following sketches are ideas for future connectors; IMAP and SMTP are already supported as described above.
+MQTT and POP3 are not implemented. Potential uses include reading and
+publishing MQTT messages and retrieving email through POP3. IMAP and SMTP are
+already supported as described above. Configuration, commands and live
+updates for the proposed connectors have not been defined.
 
-### MQTT
+## Other proposed connectors
 
-Use cases:
-- Read retained/latest telemetry for rendering contents
-- Publish control messages from forms/buttons
-- Live updates via WebSocket to clients when new MQTT messages arrive
-
-Connector configuration (`connectors.json`):
-```
-{
-	"id": "iot",
-	"name": "iot",
-	"type": "mqtt",
-	"host": "mqtt://broker.example.com:1883",
-	"user": "${@@mqttuser}",
-	"password": "${@@mqttpass}",
-	"clientId": "stw-${@session}",
-	"qos": 0,
-	"retain": true
-}
-```
-
-Command shapes (WBPL-expanded JSON):
-- Publish:
-```
-{
-	"action": "publish",
-	"topic": "devices/${@@deviceid}/cmd",
-	"payload": { "mode": "eco", "target": ${@@targettemp} },
-	"qos": 1,
-	"retain": false
-}
-```
-- Fetch retained/latest messages (pull):
-```
-{
-	"action": "fetch",
-	"topic": "devices/+/telemetry",
-	"limit": 100,
-	"retained": true
-}
-```
-
-Returned rows
-- publish: `{ affectedRows: 1, rows: [{ status: "ok" }], fields: ["status"] }`
-- fetch: one row per message: `{ topic, payload, qos, retain, ts }`
-
-Notes
-- For live UX, subscribe in the server and buffer last N messages per topic; push updates to the browser via the existing WebSocket channel. Contents can render from that buffer immediately and update on push.
-
-### POP3 (or IMAP preferred)
-
-Use cases:
-- Read email messages for a dashboard (sender, subject, date, small body preview)
-
-Connector configuration (`connectors.json`):
-```
-{
-	"id": "inbox",
-	"name": "inbox",
-	"type": "pop3",
-	"host": "pop.mail.example.com",
-	"port": 995,
-	"user": "user@example.com",
-	"password": "${@@apppassword}",
-	"tls": true
-}
-```
-
-Command shapes (WBPL-expanded JSON):
-- List newest N:
-```
-{ "action": "list", "limit": 20 }
-```
-- Get specific message by uid:
-```
-{ "action": "get", "uid": ${@@uid} }
-```
-
-Returned rows
-- list: one row per message `{ uid, from, subject, date, size }`
-- get: `{ uid, from, to, subject, date, text, html, attachments: [...] }`
-
-Notes
-- POP3 is simple but limited (no folders, no server-side search). If you need richer filters and flags, prefer an IMAP connector instead.
-
-Implementation notes (server)
-- Add new `type` handlers in `stwComponents/stwConnectors.js`:
-	- mqtt: connect once per connector (with reconnect), keep a small in-memory ring buffer per subscribed topic; support publish/fetch.
-	- pop3: create a short-lived connection per request or a small pool; implement list/get commands.
-- Return `ISTWRecords` for uniform rendering.
-- For MQTT live updates, reuse the existing WebSocket to forward new messages to the browser.
-
-## Other high-impact connectors
-
-These options come up frequently in dashboards, integration hubs, and admin tools. Each maps cleanly to the existing command/records contract and can be added incrementally.
+The following connector types and operations are proposals, not implemented
+features. The command shapes and returned records have not been defined.
 
 - Redis
-	- Why: blazing fast cache, counters, pub/sub; great for feature flags and metrics.
+	- Uses: caching, counters, pub/sub, feature flags and metrics.
 	- Actions: get/set/hgetall/incr; pub/sub fetch; scan.
 	- Rows: key/value pairs or messages; fields derive from object shape.
 
 - AMQP (RabbitMQ) / NATS
-	- Why: robust messaging, work queues, streaming; complements MQTT.
+	- Uses: messaging, work queues and streaming.
 	- Actions: publish, fetch (consume peek), stats.
 	- Rows: message metadata and payload.
 
@@ -296,7 +212,7 @@ These options come up frequently in dashboards, integration hubs, and admin tool
 	- Rows: time, measurement, fields/tags flattened.
 
 - Google Sheets / Excel (via OneDrive/SharePoint)
-	- Why: business-friendly admin data; quick CRUD.
+	- Uses: administrative data and CRUD operations.
 	- Actions: read range, append, update cell.
 	- Rows: cells to typed columns; headers first row.
 
@@ -313,9 +229,5 @@ These options come up frequently in dashboards, integration hubs, and admin tool
 	- Actions: get/walk; set (guarded).
 	- Rows: oid, value, type, ts.
 
-Priorities to consider
-- Tier 1 (most impact vs. effort): Redis, Filesystem, GraphQL
-- Tier 2: MQTT, IMAP, S3, Elastic/OpenSearch
-- Tier 3: AMQP/NATS, Influx/Timescale, LDAP, Kafka, SNMP
-
-These could map into ISTWRecords with WBPL-expanded commands. For real-time types (MQTT, WebSocket, AMQP/NATS), reuse the existing server WebSocket channel to push updates to the browser and keep a small in-memory buffer for initial render.
+These proposals could use the recordset interface. Live messaging would require
+additional runtime support.
