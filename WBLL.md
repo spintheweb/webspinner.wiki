@@ -125,7 +125,8 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   Defines the label for a table column or field, i.e., `<th>Label</th>` or `<label>Label</label>`
 
 - **a('URL')**  
-  Makes the cell content a hyperlink to the specified URL.
+  Makes the cell content a hyperlink to the specified URL. Relative URLs stay
+  on the current origin; absolute URLs retain their destination.
 
 - **p('param;@@field')**  
   Appends a query parameter to a link, where `param` is the parameter name and `@@field` is replaced by the value from the data row.
