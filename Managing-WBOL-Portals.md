@@ -38,6 +38,9 @@ a 20rem minimum width; on narrow windows, Studio hides the right panel first
 and restores it when space is available. Empty panels and their splitbars
 collapse until content is added.
 
+When AI is enabled, use the sparkles icon below Explorer to show or hide the
+assistant in the right panel without changing the selected activity.
+
 Element editors are modeless and keep a 35rem by 35rem size across tabs,
 fitting smaller windows when necessary, so several can remain open at once. Lock and
 unlock changes are reflected in the Webbase tree for connected users. Locks
@@ -51,6 +54,13 @@ refresh connected Studio trees. Manually edited WBOL files are loaded when
 Webspinner restarts; restarting discards unsaved in-memory changes.
 Content rendering errors are logged and shown in place to developers; other
 contents continue loading.
+
+Multiline fields in Studio dialogs use Ace. Press **Alt+F2** while editing
+to expand the editor to the viewport or restore it to the form. Escape also
+restores an expanded editor. Expanding or restoring does not save the form.
+For WBLL layouts, the editor highlights symbols, arguments, comments and
+placeholders. Press **Ctrl+Space** to suggest WBLL symbols; formatting and
+syntax validation are not provided by the editor.
 
 ### Webbase Explorer
 
