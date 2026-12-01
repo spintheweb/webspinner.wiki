@@ -69,6 +69,20 @@ elements are visible only when their local or inherited rules grant access.
 
 ## Predefined Roles
 
+Studio Settings manages roles declared in the webbase's top-level visibility
+registry, excluding predefined roles. Its list shows a user-tag icon and a clickable
+role name; the name opens an editing dialog and the header's plus opens a creation
+dialog. Roles found only in user assignments or descendant visibility do not
+appear in this management list. Save the webbase to persist registry and
+visibility changes; user assignment changes are written immediately. The
+separate `ROLES` file is no longer used.
+
+Studio Structure's Visibility list is a separate preview control. Selecting roles
+updates the webbase tree's eye icons using their combined role-based visibility,
+without changing access permissions, visibility assignments, or the tree's expanded
+nodes. No selection uses the developer's current session roles. The selected roles
+remain active while switching Studio activities and refreshing the tree.
+
 Spin the Web defines the following non-deletable roles:
 
 - `root`

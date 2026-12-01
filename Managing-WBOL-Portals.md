@@ -86,6 +86,10 @@ after it, or onto the middle of a menu option to nest it. Drop on the
 content header to move back to the top level. Long names are
 truncated with an ellipsis. The Webbase tree's
 Ctrl+Shift+M and Alt+Up/Down/Right move shortcuts also work here.
+Drag a Webbase element onto the options header, or before or after an option,
+to add a reference; dropping onto the middle of a menu option nests it.
+The original element remains in place. These references are staged like
+other option changes.
 Choose **Save options** to persist additions, edits, deletions, and moves in
 the running webbase; the Webbase save command writes them to disk.
 Read-only editors allow inspection but not changes.

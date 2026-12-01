@@ -9,6 +9,7 @@ commands and parameters can use WBPL placeholders.
   `CONNECTORS`, or `./.data/connectors.json` by default, at startup.
 - Root and LeadDeveloper can manage connector configurations; Node connectors are root-only. Developers can list available IDs and display names through `/wbol/connectors/names`.
 - The special `json` connector provides inline JSON data without an entry in `connectors.json`.
+- The predefined `node` connector executes JavaScript without an entry in `connectors.json`; deployed execution requires `NODE_LAUNCHER`.
 - The built-in `wbol` connector accesses the WBOL API in-process using the current session.
 
 Each connector entry in `connectors.json` follows this shape (fields vary by type):
@@ -27,7 +28,7 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 }
 ```
 
-WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
+WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `node`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
 
 SQL Server connectors can set `"windowsAuth": true` to use Windows trusted authentication. The connection uses the Windows account running Webspinner and does not require `user` or `password`. Optionally set `"odbcDriver"` to the installed ODBC driver name; it defaults to `ODBC Driver 18 for SQL Server`. The local Windows-auth path trusts the server certificate. The standard Docker image omits the native addon needed for integrated authentication; SQL Server username/password connections remain available.
 
@@ -127,8 +128,8 @@ resource path; choice controls use the untransformed response.
 - CRUD actions use the collection, optional filter, and submitted fields. The default key is `_id`.
 
 5) node (External process)
-- connector: ID from `connectors.json` with `type: "node"`
-- host: with `DEPLOYED=true`, the absolute path to an administrator-provisioned launcher. With `DEPLOYED=false`, host is optional and ignored during execution. Only root can create, modify, or delete Node connector configurations through the API.
+- connector: predefined `node`, or a custom ID from `connectors.json` with `type: "node"`.
+- launcher: predefined `node` uses the `NODE_LAUNCHER` environment setting; custom Node connectors use `host`. With `DEPLOYED=true`, this must be the absolute path to an administrator-provisioned launcher. With `DEPLOYED=false`, the launcher is ignored during execution. Only root can create, modify, or delete custom Node connector configurations through the API. The predefined connector cannot be configured through that API.
 - command: JavaScript after WBPL expansion; output JSON on stdout for structured rows, or plain text for one row per line.
 - WBPL treats braces and brackets containing placeholders as conditional syntax. Bind placeholder values outside JavaScript object and array literals, for example `const name = "@name"; console.log(JSON.stringify({ name }));`.
 - launcher contract: takes no arguments, reads the JavaScript from standard input, and runs Node using that input under the restricted OS account. It must preserve the working directory, forward stdout and stderr, and return Node's exit status.
