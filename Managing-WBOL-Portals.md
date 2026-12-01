@@ -24,6 +24,8 @@ read-only. Use `DEPLOYED=false` to develop these project webbaselets.
 - It is accessible to users with the `developer` or `seo` role when development
   access is enabled.
 - Access is triggered by pressing `Alt+F12` while browsing the portal.
+- Opening Studio keeps the current portal URL in the preview; closing Studio
+  returns to the page currently shown in the preview.
 - This integration allows developers to manage and evolve the portal directly from within its runtime environment.
 
 ---
@@ -37,6 +39,9 @@ support the arrow keys (hold Shift for larger steps), Home, and End. Panels have
 a 20rem minimum width; on narrow windows, Studio hides the right panel first
 and restores it when space is available. Empty panels and their splitbars
 collapse until content is added.
+
+The breadcrumb sidebar controls hide or show the respective portal panels.
+Inside the Studio preview, they affect only the preview, not Studio's panels.
 
 When AI is enabled, use the sparkles icon below Explorer to show or hide the
 assistant in the right panel without changing the selected activity.
@@ -54,6 +59,36 @@ refresh connected Studio trees. Manually edited WBOL files are loaded when
 Webspinner restarts; restarting discards unsaved in-memory changes.
 Content rendering errors are logged and shown in place to developers; other
 contents continue loading.
+
+General and Description forms use the same compact, faint-background header
+as Options, with right-aligned save icons. Delete elements through the
+Webbase tree's element actions menu.
+Save icons remain visible but disabled in read-only element editors.
+The icons support keyboard activation and retain the form's validation and
+signed-action handling. The Description Ace editor fills the available tab
+space and still supports Alt+F2 expansion.
+
+Element visibility changes are staged locally. Click the header's **Save
+visibility** disk icon to apply the changed roles together; closing the editor
+without saving discards them. Failed saves retain the pending changes for retry.
+Root and administrator visibility remain protected.
+
+The content editor's **Options** tab lists options with their referenced
+element's icon in a tree. Click an option's name
+to edit its reference, localized text, parameters, and permitted visibility
+settings in a modal form. **Apply** updates the tree; **Cancel** discards the
+form changes. **Delete** removes the option and, after confirmation, its children.
+The content header has **Save options** (disk), then **Add option** (plus)
+icons aligned right. Use **Add option** for a top-level option or the
+**Add child option** (plus) icon at the far right of a menu option
+to add a child. Drag onto the top or bottom of an option to place before or
+after it, or onto the middle of a menu option to nest it. Drop on the
+content header to move back to the top level. Long names are
+truncated with an ellipsis. The Webbase tree's
+Ctrl+Shift+M and Alt+Up/Down/Right move shortcuts also work here.
+Choose **Save options** to persist additions, edits, deletions, and moves in
+the running webbase; the Webbase save command writes them to disk.
+Read-only editors allow inspection but not changes.
 
 Multiline fields in Studio dialogs use Ace. Press **Alt+F2** while editing
 to expand the editor to the viewport or restore it to the form. Escape also

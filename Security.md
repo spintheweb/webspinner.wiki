@@ -11,6 +11,9 @@ Security in Spin the Web encompasses both **authentication** and **authorization
 
 Spin the Web supports native authentication with user/password pairs. Authenticated users are assigned one or more roles.
 
+Signed-in users can change their password at `/stwc/profile` by providing their
+current password and confirming the new one.
+
 New usernames must contain at least four ASCII letters, digits, underscores or
 dots, or be an ASCII email address. Usernames are case-sensitive; `guest` and
 `root` are reserved.
