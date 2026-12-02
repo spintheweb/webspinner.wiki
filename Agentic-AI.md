@@ -33,6 +33,12 @@ layout can run later as part of normal portal rendering, so generated changes
 still need careful review. The feature is optional and requires both developer
 access and `ALLOW_AI=true`. See the [Assistant setup guide](https://github.com/spintheweb/assistant).
 
+Webspinner reports each review decision back to the assistant service:
+**Apply proposal** records the proposal as accepted, and a new exchange that
+supersedes a pending proposal records it as rejected. The service keeps this
+interaction log locally for curating assistant training material; failures to
+report feedback never affect the editing flow.
+
 ## The architectural direction
 
 WBOL gives portals a structured, machine-readable model of their areas, pages,

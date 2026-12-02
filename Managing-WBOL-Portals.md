@@ -19,11 +19,24 @@ WBOL supports inline and linked webbaselets:
 Studio is a project-managed webbaselet loaded when `ALLOW_DEV=true`. Common
 is also project-managed and is loaded at startup. Updates replace the bundled
 files; with `DEPLOYED=true`, Studio is hidden in the tree and both are
-read-only. Use `DEPLOYED=false` to develop these project webbaselets.
+read-only. Use `DEPLOYED=false` to develop these project webbaselets: Studio's
+**Save webbase** then also writes changed Common and Studio elements back to
+their own `.wbol` source files, atomically alongside the webbase. A webbaselet
+file edited on disk since startup blocks saving until Webspinner restarts.
 
 - It is accessible to users with the `developer` or `seo` role when development
   access is enabled.
 - Access is triggered by pressing `Alt+F12` while browsing the portal.
+- Studio is unavailable on small screens (viewport width up to 1024px):
+  `Alt+F12` does nothing and opening `/stws` returns to the portal. An open
+  Studio is not closed when the window is later narrowed, so unsaved edits are
+  kept.
+- Every Studio save (webbase, files, options, visibility and element or
+  settings updates) asks for confirmation first.
+- Element and option names may contain HTML. Studio renders it in the tree,
+  editor captions and option trees, keeping only `style` attributes and
+  Font Awesome classes (for icons) and dropping scripts, embedded content and
+  form controls.
 - Opening Studio keeps the current portal URL in the preview; closing Studio
   returns to the page currently shown in the preview.
 - This integration allows developers to manage and evolve the portal directly from within its runtime environment.
@@ -42,6 +55,7 @@ collapse until content is added.
 
 The breadcrumb sidebar controls hide or show the respective portal panels.
 Inside the Studio preview, they affect only the preview, not Studio's panels.
+Breadcrumbs include these controls by default; `\s('mode="none"')` omits them.
 
 When AI is enabled, use the sparkles icon below Explorer to show or hide the
 assistant in the right panel without changing the selected activity.
@@ -73,6 +87,10 @@ Element visibility changes are staged locally. Click the header's **Save
 visibility** disk icon to apply the changed roles together; closing the editor
 without saving discards them. Failed saves retain the pending changes for retry.
 Root and administrator visibility remain protected.
+
+The **Options** tab is available only for elements that support options. If it
+was selected for a previous element, an element without options opens on
+**General** instead.
 
 The content editor's **Options** tab lists options with their referenced
 element's icon in a tree. Click an option's name
