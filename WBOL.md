@@ -13,7 +13,14 @@ content, and data bindings. Webspinner loads it into an element tree.
 
 Elements have a `uuid` and a localized `name`; each name's `text` specifies
 `xml:lang` and a URL `slug`. A `children` element contains nested elements.
-Webbaselets can also include a localized `description` of their purpose.
+Every element can also include localized `metadata`: one JSON object per
+language, in a `text` element, describing the element for humans and agents,
+for example its purpose, technical notes or ownership. Webspinner manages the
+`created`, `author` and `modified` keys: creating an element through the WBOL
+API stamps all three, and every later change updates `modified` in each
+metadata language and in the portal's default language.
+Invalid JSON, or JSON that is not an object, is rejected; saving empty metadata
+removes that language's entry.
 Generate identifiers with `newId()`: they use a lowercase type prefix (`w`
 for a webbase, `a` for an area or webbaselet, `p` for a page, and `c` for
 content) followed by 22 base62 digits. References must use the generated identifier.
@@ -77,7 +84,7 @@ Non-developers do not see the failed content; developers see an error content
 in its place. Its heading links the failed content's full path to its Studio
 editor. The error message is visible, and the content's JSON is in a collapsed
 definition section. The definition contains the content's subtype, name, slug,
-description, CSS class, section, sequence, connector, query, parameters, layout,
+metadata, CSS class, section, sequence, connector, query, parameters, layout,
 and content type. Localized values follow the session language and fallback rules.
 Errors are also logged on the server.
 

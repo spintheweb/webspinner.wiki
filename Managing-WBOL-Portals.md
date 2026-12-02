@@ -60,13 +60,14 @@ Webspinner restarts; restarting discards unsaved in-memory changes.
 Content rendering errors are logged and shown in place to developers; other
 contents continue loading.
 
-General and Description forms use the same compact, faint-background header
+General and Metadata forms use the same compact, faint-background header
 as Options, with right-aligned save icons. Delete elements through the
 Webbase tree's element actions menu.
 Save icons remain visible but disabled in read-only element editors.
 The icons support keyboard activation and retain the form's validation and
-signed-action handling. The Description Ace editor fills the available tab
-space and still supports Alt+F2 expansion.
+signed-action handling. The Metadata tab edits the element's JSON metadata for
+the editing language in an Ace JSON editor that fills the available tab space
+and still supports Alt+F2 expansion.
 
 Element visibility changes are staged locally. Click the header's **Save
 visibility** disk icon to apply the changed roles together; closing the editor

@@ -1,7 +1,16 @@
 # Agentic AI in Spin the Web
 
-The current implementation is an optional local Studio assistant. Broader
-agent access to structured portals is exploratory and is not implemented.
+The current implementation is an optional local Studio assistant and a
+read-only `ai_agent` role. Broader agent access to structured portals is
+exploratory and is not implemented.
+
+## The `ai_agent` role
+
+`ai_agent` is a predefined role for accounts used by AI agents. It implies
+`user` and is independent of `ALLOW_AI`. Only LeadDeveloper or root can assign
+it. Through the WBOL API, an agent can read, but not change, the structure,
+names, slugs, and JSON metadata of elements whose `ai_agent` visibility is
+true. Grant that visibility only where agents should have access.
 
 ## Current use: the Studio Assistant
 
@@ -13,7 +22,7 @@ cannot apply changes.
 
 A developer selects an element and explicitly consents to sharing its context
 before asking a question or requesting an edit. The model can propose a limited
-set of changes to that existing element: its name or slug, a page's description,
+set of changes to that existing element: its name, slug or JSON metadata,
 or a content's query or localized layout. Webspinner validates
 the proposal, checks that the source has not changed, and shows the proposed
 changes for review. Only the developer's explicit **Apply proposal** action

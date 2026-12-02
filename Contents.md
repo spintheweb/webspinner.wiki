@@ -14,6 +14,9 @@ option; referenced elements must also be visible.
 Accordion option names expand WBPL placeholders using session values and the
 first record returned by the accordion's connector query.
 
+Open accordion panels share the accordion's available height and scroll
+independently; the first panel takes a larger share than the others.
+
 In menus, an empty option and an option named `-` render as a separator line
 in modal or vertical menus. At the top level of a horizontal menu they provide
 a spacer.
