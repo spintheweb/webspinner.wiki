@@ -4,6 +4,27 @@ The Webbase Ontology Language (WBOL) defines the high-level concept of *content*
 
 Contents retrieve structured data from various connectors. The associated WBLL then defines how this data is laid out and displayed to users, specifying the presentation and interactive features of the content.
 
+## Record sets and content structure
+
+For data-backed content, the configured connector command and its parameters
+produce a record set. The content type invokes the WBLL layout for each record
+it renders, then assembles those fragments into its own structure. WBLL defines
+the record's layout; it does not iterate the primary record set.
+
+The structural symbols depend on the content type:
+
+- In a non-table content's main body, the parent is a CSS flex container that
+  starts with a single child. `\t` adds a child to the flow. `\n` starts a new
+  line by adding a line-forcing child and then another child, as if `\n` were
+  followed by `\t`. `\r` forces a line break inside a child by adding a
+  full-basis element;
+- For `type="table"`, the parent is a table. In the table body, `\t` adds a
+  `<td>` and `\n` adds a new `<tr>` and `<td>`. `\r` inserts `<br>` inside the
+  current cell. The `l()` symbol has section-specific behavior: in the
+  `<thead>`, its argument labels a `<th>`; in the `<tfoot>`, its argument
+  supplies the text for a `<td>`. In the `<tbody>`, it opens a `<td>` for
+  chained cell content.
+
 For example, given a content of type table, WBLL specifies:
 - The names of the columns
 - Column styles and formatting
@@ -105,11 +126,13 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   data rows, not the header or footer.
 
 - **m('format;name;value')**
-  Renders a multiline field. An empty format or `textarea` uses a plain textarea;
-  `wysiwyg` uses Quill; `javascript`, `html`, `css`, and `json` use Ace in the
-  corresponding language mode, following the system light/dark preference.
-  Other formats are rejected. The field name and
-  value may be omitted to use the current field.
+  Renders a multiline field. An empty format uses a plain multiline field;
+  `textarea` explicitly selects a native textarea. `text` uses Ace in plain-text
+  mode, `wysiwyg` uses Quill, and `javascript`, `html`, `css`, `json`, `wbll`,
+  and `sql` select their corresponding Ace modes (WBLL syntax highlighting is
+  available in Studio). Ace follows the system light/dark preference. Other
+  formats are rejected. The field name and value may be omitted to use the
+  current field.
 
 - **\s(options)**  
   Sets content-level options.  
@@ -122,7 +145,9 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `rows`: Maximum number of rows rendered by a Table or List
 
 - **l('Label')**  
-  Defines the label for a table column or field, i.e., `<th>Label</th>` or `<label>Label</label>`
+  Defines a form label outside a table. In a table, it labels `<th>` cells in
+  the `<thead>` and supplies text for `<td>` cells in the `<tfoot>`; in the
+  `<tbody>`, it opens a cell for chained content.
 
 - **a('URL')**  
   Makes the cell content a hyperlink to the specified URL. Relative URLs stay
@@ -146,16 +171,14 @@ Directives in WBLL are called **symbols** and come in two flavors:
 1. **Single-letter symbols** (e.g., `l`, `a`, `p`, `f`, `i`):  
    These are the core building blocks that define the structure and behavior of content elements, such as labels, links, parameters, field values, and images.
 
-2. **Attribute symbols** (prefixed with a backslash, e.g., `\s`, `\a`, `\A`, `\n`, `\r`, `\t`):  
-   These symbols focus on setting attributes or options for the content or its elements.  
+2. **Backslash-prefixed symbols** (e.g., `\s`, `\a`, `\A`, `\n`, `\r`, `\t`):
+   These symbols set options or shape the layout flow.
    - `\s`: Sets content-level or table-level options (caption, header, row limit, etc.).
    - `\a`: Adds HTML attributes or styles to the preceding symbol.
    - `\A`: Adds HTML attributes or styles to the start of the line symbol.
-   - `\n`: Adds an end of line.
-   - `\r`: Adds a carriage return.
-   - `\t`: Adds a tab.
+   - `\n`, `\r`, and `\t`: Shape the main-body flow, with table-specific behavior as described above.
 
-In the following sections, we will detail each symbol, starting with attribute symbols, and provide examples of their usage.
+The following sections detail the symbols and provide examples of their usage.
 
 ### Chaining Directives
 

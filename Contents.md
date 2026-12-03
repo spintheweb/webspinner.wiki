@@ -3,6 +3,18 @@
 A content combines presentation with an optional connector query. Pages group
 contents, and may also inherit contents from their ancestor areas.
 
+API contents return their generated response directly over HTTP and can be
+consumed by WBLL `O()`. Assigning a section also displays the response on the page
+as literal, whitespace-preserving text: HTML and XML are escaped, not rendered.
+Base64 responses are decoded before display. An API without a section remains
+endpoint-only; a sectioned shortcut to an API can display the response too.
+
+Studio's General tab shows the content properties used by the selected type.
+Script, Clientside, and Style hide connector, parameters, and command, and label
+the layout editor **Source**. API hides Layout. Shortcut and Error hide connector,
+parameters, command, and layout. Common fields remain available, and changing
+the type updates field visibility without clearing stored values.
+
 Webspinner checks visibility before serving content; invisible content returns
 `204 No Content`. For a page request, Webspinner serves the page template. The
 client then uses a WebSocket to request and receive visible content updates.
@@ -26,6 +38,9 @@ side panels collapse, and breadcrumbs behave as `mode="none"`. The configured
 layouts and panel visibility return above 1024px. Open the hamburger and nested groups by clicking or using
 Enter/Space; Escape or a click outside closes the menu. Studio's own panels are
 unaffected, while its portal preview adapts to the preview's width.
+
+Set `mode="vertical"` in a Menus content's WBLL `\s(...)` settings to keep it
+in hamburger mode at any viewport width; horizontal is the default above 1024px.
 
 Modal and modeless content dialogs can be dragged by their heading.
 To open a modal Menu beside its trigger, capture `stwMenuPosition(event)` in

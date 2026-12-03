@@ -19,6 +19,7 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 	"id": "myApi",             // Unique, immutable ID used by contents
 	"name": "myApi",           // Editable display name
 	"type": "api",             // One of: api | mysql | postgres | mssql | mongodb | node | imap | smtp
+	"language": "text",        // Command language used by Studio; defaults to text
 	"host": "https://...",     // Base URL or hostname (by type)
 	"port": 443,                // Optional
 	"user": "...",             // For databases
@@ -27,6 +28,10 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 	"contentType": "application/json" // For APIs
 }
 ```
+
+`language` selects the Ace mode used for the content command in Studio. It does
+not alter runtime connector dispatch. Supported values are `text`, `html`, `css`,
+`javascript`, `json`, `wbll`, and `sql`.
 
 WBOL connector references use `id`, not `name`. When a connector is created without a display name, its name defaults to its ID. The built-in IDs `json`, `node`, `wbol`, and `assistant`, and API route IDs `names` and `reconnect`, are reserved.
 

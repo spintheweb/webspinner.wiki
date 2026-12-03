@@ -15,6 +15,10 @@ Arguments and attributes can be passed in parentheses. The language is processed
 
 The action determines the request method and behavior: search/filter use GET; insert/update/delete use PUT/PATCH/DELETE; other actions such as submit and authentication use POST. State-changing actions redirect to the destination, which the browser then loads with GET. Arguments after the action are positional and action-specific. The connector argument names the configured database, Node, API, or other integration endpoint. Chain `p('name;value')` to add destination query parameters and `t('text')` to set the button label.
 
+The `\t`, `\n`, `\r`, and `l()` symbols shape content differently in flex-based
+main bodies and table content. See the [WBLL guide](./WBLL#record-sets-and-content-structure)
+for their context-specific behavior.
+
 ## Data Integration
 
 WBLL uses [WBPL](./WBPL-Webbase-Placeholder-Language) to substitute values
