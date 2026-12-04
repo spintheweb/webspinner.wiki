@@ -143,25 +143,32 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `nodata`: Message to display when there are no rows
   - `key`: Key field in the query of the content
   - `rows`: Maximum number of rows rendered by a Table or List
+  - `disabled` / `enabled`: When `disabled` is truthy (`disabled`, `disabled="true"`) or `enabled` is falsy (`enabled="false"`, `enabled="0"`), editable form and table contents render in read-only mode: `e` and `w` map to `f`, `m` maps to `f` with CR/LF rendered as `<br>`, `d`/`D`/`s`/`S` map to `n`, `c` and `r` render disabled controls, and `h`, `u`, and `b` are not rendered.
 
-- **l('Label')**  
-  Defines a form label outside a table. In a table, it labels `<th>` cells in
-  the `<thead>` and supplies text for `<td>` cells in the `<tfoot>`; in the
-  `<tbody>`, it opens a cell for chained content.
+- **l('Label[;sortField][;footer]') / L('Label')**  
+  Defines a form label outside a table (`l` sets `for="..."`, while `L` wraps the following input without `for`). In a table, `l` labels `<th>` cells in `<thead>` (with an optional sort field in argument 2), opens a `<td>` cell in `<tbody>`, and supplies `<td>` summary text in `<tfoot>` from argument 3.
 
-- **a('URL')**  
-  Makes the cell content a hyperlink to the specified URL. Relative URLs stay
-  on the current origin; absolute URLs retain their destination.
+- **a('URL') / A('URL')**  
+  Makes the cell content a hyperlink to the specified URL (`A` adds `target="_blank"`). Relative URLs stay on the current origin; absolute URLs retain their destination.
 
-- **p('param;@@field')**  
-  Appends a query parameter to a link, where `param` is the parameter name and `@@field` is replaced by the value from the data row.
+- **p('param;@@field') / q('query')**  
+  Appends a query parameter (`p`) or merges a full query string (`q`; `q('.')` copies `@@query_string`) onto a preceding `a`, `A`, `b`, `o`, or `O` symbol.
 
 - **f or f('format')**  
   Fills the cell with the value of the corresponding field.  
   If a format is provided, it formats the value (e.g., `f('€ #,##0.00')` for currency).
 
-- **i('URL')**  
-  Renders the value as an image (typically expects a URL).
+- **i('URL') / i('arity;options...') / i('connector;query')**  
+  Renders an image from a direct URL, an inline choice list (arity 1 or 2), or a 1–2 column connector query.
+
+- **n('arity;options...') / n('connector;query')**  
+  Maps the current field value to plain text using an inline choice list (arity 1 or 2) or a 1–2 column connector query.
+
+- **v('format;name;value')**  
+  Formats a literal/placeholder value (numeric or date) and optionally assigns it to `@@<name>`.
+
+- **x / y / z**  
+  Declare chart axes (`format;label;unit`) in `Chart` contents; outside charts, `x('0..1')` renders a progress bar and `y`/`z` render text.
 
 - **\a('attribute="value"')**  
   Adds an HTML attribute or style to the rendered element (e.g., `\a('style="text-align:right"')`).

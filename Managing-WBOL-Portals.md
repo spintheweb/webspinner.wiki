@@ -81,7 +81,7 @@ Save icons remain visible but disabled in read-only element editors.
 The icons support keyboard activation and retain the form's validation and
 signed-action handling. The Metadata tab edits the element's JSON metadata for
 the editing language in an Ace JSON editor that fills the available tab space
-and still supports Alt+F2 expansion.
+and still supports F2 expansion.
 
 Element visibility changes are staged locally. Click the header's **Save
 visibility** disk icon to apply the changed roles together; closing the editor
@@ -113,9 +113,10 @@ Choose **Save options** to persist additions, edits, deletions, and moves in
 the running webbase; the Webbase save command writes them to disk.
 Read-only editors allow inspection but not changes.
 
-Multiline fields in Studio dialogs use Ace. Press **Alt+F2** while editing
-to expand the editor to the viewport or restore it to the form. Escape also
-restores an expanded editor. Expanding or restoring does not save the form.
+Multiline fields in Studio dialogs use Ace. Press **F2** while editing
+to open the editor in a larger modal dialog; click **OK** or press **F2**
+to keep changes in the form, or click **Cancel** / press **Escape** to
+discard them. Closing the modal does not save the form.
 For WBLL layouts, the editor highlights symbols, arguments, comments and
 placeholders. Press **Ctrl+Space** to suggest WBLL symbols; formatting and
 syntax validation are not provided by the editor.
