@@ -143,7 +143,7 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `nodata`: Message to display when there are no rows
   - `key`: Key field in the query of the content
   - `rows`: Maximum number of rows rendered by a Table or List
-  - `disabled` / `enabled`: When `disabled` is truthy (`disabled`, `disabled="true"`) or `enabled` is falsy (`enabled="false"`, `enabled="0"`), editable form and table contents render in read-only mode: `e` and `w` map to `f`, `m` maps to `f` with CR/LF rendered as `<br>`, `d`/`D`/`s`/`S` map to `n`, `c` and `r` render disabled controls, and `h`, `u`, and `b` are not rendered.
+  - `disabled` / `enabled`: When `disabled` is truthy (`disabled`, `disabled="true"`) or `enabled` is falsy (`enabled="false"`, `enabled="0"`), editable form and table contents render in read-only mode: `e` and `w` map to `f`, `m` maps to `f` with CR/LF rendered as `<br>`, `d`/`D`/`s`/`S` map to `n`, `c`/`C` and `r` render disabled controls, and `h`, `u`, and `b` are not rendered.
 
 - **l('Label[;sortField][;footer]') / L('Label')**  
   Defines a form label outside a table (`l` sets `for="..."`, while `L` wraps the following input without `for`). In a table, `l` labels `<th>` cells in `<thead>` (with an optional sort field in argument 2), opens a `<td>` cell in `<tbody>`, and supplies `<td>` summary text in `<tfoot>` from argument 3.
