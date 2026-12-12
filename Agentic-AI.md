@@ -1,32 +1,39 @@
 # Agentic AI in Spin the Web
 
-The current implementation is an optional local Studio assistant and a
-read-only `ai_agent` role. Broader agent access to structured portals is
-exploratory and is not implemented.
+The current implementation includes an optional Studio assistant (backed by
+local/remote Ollama or the Gemini Interactions API), a read-only `ai_agent`
+role, and the `stw.agent.v1` structured render contract for HTTP Basic Auth
+agent blueprints and peer portal discovery.
 
 ## The `ai_agent` role
 
-`ai_agent` is a predefined role for accounts used by AI agents. It implies
-`user` and is independent of `ALLOW_AI`. Only LeadDeveloper or root can assign
-it. Through the WBOL API, an agent can read, but not change, the structure,
-names, slugs, and JSON metadata of elements whose `ai_agent` visibility is
-true. Grant that visibility only where agents should have access.
+`ai_agent` is an exclusive predefined role for accounts used by AI agents. It
+cannot be combined with other roles, does not imply `user`, and is independent
+of `ALLOW_AI`. Only LeadDeveloper or root can assign it. Through the WBOL API,
+an agent can read, but not change, the structure, names, slugs, and JSON
+metadata of elements whose `ai_agent` visibility is true. Over HTTP Basic Auth
+on portal routes, an `ai_agent` session receives a zero-live-data `stw.agent.v1`
+JSON blueprint of RBV-visible structure, governance metadata, WBLL scaffolding,
+and inferred connector schemas. Grant that visibility only where agents should
+have access.
 
 ## Current use: the Studio Assistant
 
 The optional Spin the Web Assistant helps developers inspect and propose
-changes to a running Webbase. It uses a local Ollama model.
-For this integration, inference is local and Ollama's cloud features must be
-disabled. The assistant service itself has no access to Webbase files and
-cannot apply changes.
+changes to a running Webbase. It supports a local or configured Ollama host
+and, when `GEMINI_API_KEY` is configured and cloud use is permitted by
+governance/policy settings (`STW_ASSISTANT_CLOUD_OK`, `STW_ASSISTANT_MAX_CLOUD_PRIVACY`),
+the Gemini Interactions API v1. The assistant service itself has no direct access
+to Webbase files and cannot apply changes.
 
 A developer selects an element and explicitly consents to sharing its context
-before asking a question or requesting an edit. The model can propose a limited
-set of changes to that existing element: its name, slug or JSON metadata,
-or a content's query or localized layout. Webspinner validates
-the proposal, checks that the source has not changed, and shows the proposed
-changes for review. Only the developer's explicit **Apply proposal** action
-applies them.
+before asking a question or requesting an edit. The model can propose updates
+to an existing element (including `name`, `slug`, `metadata`, `query`,
+`layout`, `params`, `cssClass`, or `targetUuid`) as well as multi-element
+`creates` (`Area`, `Page`, `Content`) under an existing parent. Webspinner
+validates the proposal, checks that the source has not changed, and shows the
+proposed changes for review. Only the developer's explicit **Apply proposal**
+action applies them.
 
 The assistant does not execute generated queries. However, an applied query or
 layout can run later as part of normal portal rendering, so generated changes
@@ -48,11 +55,10 @@ mode could connect the human-facing result with the WBOL elements and metadata
 that produced it, along with relevant context such as language, request
 parameters, and applicable access rules.
 
-This structured render contract would help an agent explain and ground its
-work, rather than reason from a flattened page alone. It must not bypass
-authorization or disclose information the requesting user cannot access. A
-general-purpose agent access mode and render contract are not currently
-implemented.
+This structured render contract (`stw.agent.v1`, now implemented for `ai_agent`
+HTTP Basic Auth requests and peer blueprints under `/wbol/agent-peers`) helps
+an agent explain and ground its work, rather than reason from a flattened page
+alone, without bypassing authorization or disclosing live data or secrets.
 
 The longer-term direction includes contextual copilots, natural-language
 requests mapped to defined actions, retrieval and reasoning grounded in portal
