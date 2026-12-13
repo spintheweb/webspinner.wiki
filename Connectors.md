@@ -25,9 +25,32 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 	"user": "...",             // For databases
 	"password": "...",         // For databases
 	"database": "...",         // For databases
-	"contentType": "application/json" // For APIs
+	"contentType": "application/json", // For APIs
+	"etagField": "_etag",             // Optional API write concurrency field
+	"oauth": {                 // Optional for APIs
+		"type": "client_credentials",
+		"tokenUrl": "https://identity.example.com/oauth2/token",
+		"clientId": "...",
+		"clientAuthMethod": "client_secret_post",
+		"clientSecretEnv": "ERP_CLIENT_SECRET",
+		"scope": "api://service/.default",
+		"csrfTokenUrl": "https://api.example.com/odata/service/"
+	}
 }
 ```
+
+For OAuth client credentials, `clientSecretEnv` names an environment variable
+containing the client secret; the secret itself must not be stored in
+`connectors.json` or WBOL. Use either `scope` or `resource`, not both. Tokens are
+cached in memory until shortly before expiry and cleared when connector
+configuration is reloaded. `clientAuthMethod` may be `client_secret_post`
+(default) or `client_secret_basic`. OAuth is server-to-server only; delegated
+user authentication is not currently supported. For APIs requiring CSRF
+protection on writes, set `csrfTokenUrl` to an HTTPS endpoint on the same origin;
+Webspinner fetches a token and session cookies before each write.
+For conditional updates, set API `etagField` to a submitted field containing the
+record's ETag; Webspinner sends it as `If-Match` and omits that field from the
+JSON request body.
 
 `language` selects the Ace mode used for the content command in Studio. It does
 not alter runtime connector dispatch. Supported values are `text`, `html`, `css`,
@@ -118,8 +141,10 @@ resource path; choice controls use the untransformed response.
 - connector: ID from `connectors.json` with `type: "api"`
 - command: JSONata expression executed against the fetched JSON payload
 - params: querystring built from `content.params` after WBPL expansion; appended to `host` as `?params`
-- headers: `Content-Type` uses the connector’s `contentType` or defaults to `application/json`
-- usage: content queries use GET and can transform the response with JSONata; actions can send write requests.
+- headers: `Accept` is `application/json`; `Content-Type` uses the connector’s `contentType` or defaults to `application/json`. Configured OAuth adds a bearer token to content queries and actions.
+- OData v4 `value` feeds and v2 `d.results` feeds follow their continuation links, limited to 100 pages and the configured API origin.
+- usage: content queries use GET and can transform the response with JSONata; actions can send write requests. For OData feeds, a command such as `value` selects the returned rows.
+- limitations: client-credentials OAuth only; delegated OAuth is not currently supported.
 
 3) mysql, postgres, mssql
 - connector: ID from `connectors.json` with the corresponding SQL type
