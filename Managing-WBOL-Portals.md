@@ -74,6 +74,9 @@ Webspinner restarts; restarting discards unsaved in-memory changes.
 Content rendering errors are logged and shown in place to developers; other
 contents continue loading.
 
+The **Connector bindings** form submits the edited element's UUID with its
+connector selection, so binding works independently of the Studio page URL.
+
 General and Metadata forms use the same compact, faint-background header
 as Options, with right-aligned save icons. Delete elements through the
 Webbase tree's element actions menu.

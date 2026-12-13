@@ -12,6 +12,11 @@ layouts. Placeholder names are case-insensitive; values retain their case.
   `@@stwdefaultlanguage` is the portal's default language.
 - Submitted action fields are available as both `@name` and `@@name`.
 
+`@@query_string` contains the current request's query string without the leading
+`?`. WebSocket page loads and content refreshes use an isolated placeholder map
+built from the resource URL and the message's search parameters. Concurrent
+requests from Studio or another tab do not change that map during rendering.
+
 The current record supplies field values during rendering. `@@stwrows`
 contains the number of records returned by a content query. The login
 placeholders `@@stwlogin`, `@@stwloginname` and `@@stwloginid` are always

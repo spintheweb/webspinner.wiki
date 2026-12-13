@@ -10,6 +10,9 @@ Element visibility is checked before delivery.
   contents. Subsequent `PATCH` messages request content or page refreshes.
 - An invisible content produces no content response. API and resource content
   types can serve HTTP responses directly.
+- In Studio, modal and modeless contents are displayed in the top-level
+  document. Responses received by both Studio and its preview reuse the same
+  content dialog rather than opening duplicate dialogs.
 - Form actions use HTTP, not WebSocket messages. The client handles an action
   response and normally navigates to the resulting URL.
 
