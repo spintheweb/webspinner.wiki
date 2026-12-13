@@ -100,6 +100,41 @@ The `administrator` role manages users and may assign any role except `root`, `d
 
 `DEPLOYED=true` (the default) hides Studio from the webbase tree and protects the project-managed Studio and Common webbaselets from edits; Common remains visible there. Set `DEPLOYED=false` for development to view and edit both; saving the webbase then also persists their changes to the configured webbaselet files. `ALLOW_DEV=false` prevents Studio from loading in either mode.
 
+## Role Design Guidelines
+
+Because Spin the Web portals serve B2C, B2B, and B2E audiences within a single hierarchy, custom portal roles should be designed for **processes and enterprise relationships** rather than hardcoded 1:1 from an organizational chart.
+
+### From Organigram to Processes and Stakeholders
+
+The enterprise organigram is a practical starting point for discovering top-level portal **Areas** (such as Quality, Production, HR, or Finance) and initial functional domains. However, relying purely on org-chart boxes creates friction:
+
+- **External audiences sit outside the organigram**: Customers, suppliers, partners, and external auditors still require visibility policies inside the same portal tree.
+- **Generic hierarchy roles leak across departments under RBV**: Because RBV evaluates multiple roles using [positive visibility aggregation](./RBV#positive-visibility-aggregation) (logical OR), assigning a generic `manager` role alongside department roles (`[sales, manager]`) grants access to any element marked `manager = true`—even in unrelated departments.
+- **Processes span departments and outlive reorganizations**: Operators in one department frequently participate in cross-functional workflows (for example, production technicians logging calibration checks). Tying roles to processes and capability levels keeps visibility rules stable when teams reorganize.
+
+### Three-Tier Role Taxonomy
+
+Instead of a fixed enterprise department list, Spin the Web recommends organizing roles into three tiers:
+
+| Tier | Scope | Definition | Examples |
+| :--- | :--- | :--- | :--- |
+| **1. Platform Roles** | Operating, administering, and building the portal | **Built-in (fixed)** | `root`, `administrator`, `guest`, `user`, `developer`, `leaddeveloper`, `seo`, `ai_agent` |
+| **2. Stakeholder Roles** | Who the person is relative to the enterprise | **Recommended starter set** | Internal: `employee`, `manager`, `executive`<br>External: `customer`, `supplier`, `partner`, `auditor` |
+| **3. Functional / Domain Roles** | Which processes they participate in and at what privilege level | **Naming convention** | `<domain>_viewer`, `<domain>_operator` (or `<domain>_user`), `<domain>_manager` (or `<domain>_approver`) |
+
+- **Platform vs. internal identity**: `user` represents *any authenticated account*—including customers, suppliers, or partners if external sign-in is enabled. Avoid using `user` to mean "employee"; define `employee` (Tier 2) for internal-only content.
+- **Domain-scoped privilege levels**: Scope operational and approval rights to the domain (`quality_manager`, `calibration_operator`, `hr_viewer`) so permissions do not bleed across departments. Reserve a generic Tier 2 `manager` role strictly for company-wide management resources (such as cross-enterprise KPIs or management announcements).
+- **Webbaselet portability**: Following the `<domain>_viewer`, `<domain>_operator`, and `<domain>_manager` convention allows reusable webbaselets to define default separation of duties without assuming a specific corporate org chart.
+
+### Practical RBV Authoring Rules
+
+- **Stack additive roles per user**: Compose each user's access profile by combining platform, stakeholder, and domain roles rather than creating one-off hybrid roles:
+  - Shop-floor technician performing calibrations: `[user, employee, production_operator, calibration_operator]`
+  - Quality Manager: `[user, employee, manager, quality_manager, calibration_manager]`
+  - External ISO auditor: `[user, auditor, calibration_viewer]`
+  - Customer portal account: `[user, customer]`
+- **Explicitly re-grant when narrowing child elements**: Remember the [inheritance cutoff on local match](./RBV#inheritance-cutoff-on-local-match): if a parent Page grants `employee = true` and `manager = true`, and a child Content sets `employee = false` without mentioning `manager`, a session with `[employee, manager]` will **not** see the Content because the local match on `employee = false` stops ancestor inheritance. Always pair the denial of a broader role with explicit grants for every narrower role that must still see the element (`employee = false`, `manager = true`).
+
 ## Enterprise SSO (OpenID Connect)
 
 Webspinner supports OpenID Connect (OIDC) Authorization Code Flow with PKCE (`S256`) for enterprise identity providers (such as Microsoft Entra ID, Okta, Google Workspace, and Keycloak) while keeping Spin the Web `users.json` and RBV roles as the sole source of authorization:

@@ -11,8 +11,7 @@ content, and data bindings. Webspinner loads it into an element tree.
 - `content` defines a presentation, its section, and optionally a connector query.
   The `shortcut` content type refers to another element.
 
-Elements have a `uuid` and a localized `name`; each name's `text` specifies
-`xml:lang` and a URL `slug`. A `children` element contains nested elements.
+Elements have a `uuid` and a localized `name`; each name's `text` specifies `xml:lang`, and elements with path segments (`area`, `webbaselet`, `page`, and `content`) also specify a URL `slug` (`webbase` has no `slug`). A `children` element contains nested elements.
 Every element can also include localized `metadata`: one JSON object per
 language, in a `text` element, describing the element for humans and agents,
 for example its purpose, technical notes or ownership. Webspinner manages the

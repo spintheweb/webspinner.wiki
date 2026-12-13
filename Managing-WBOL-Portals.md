@@ -39,7 +39,7 @@ file edited on disk since startup blocks saving until Webspinner restarts.
   form controls.
 - Opening Studio keeps the current portal URL in the preview; closing Studio
   returns to the page currently shown in the preview.
-- This integration allows developers to manage and evolve the portal directly from within its runtime environment.
+- This integration allows developers to inspect and edit the portal directly within its runtime environment.
 
 ---
 

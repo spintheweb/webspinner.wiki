@@ -183,7 +183,7 @@ features. The command shapes and returned records have not been defined.
 	- Rows: message metadata and payload.
 
 - Kafka
-	- Why: event streaming at scale; auditing and analytics.
+	- Why: high-throughput event streaming, auditing, and analytics.
 	- Actions: produce, fetch last N, topic offsets.
 	- Rows: partition, offset, key, value, ts.
 

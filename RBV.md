@@ -163,6 +163,37 @@ RBV therefore follows a **positive visibility aggregation** model:
 
 A role assigned the value `false` does not override visibility granted by another role.
 
+### Inheritance Cutoff on Local Match
+
+Ancestor inheritance is consulted **only** when *none* of the session's roles match a local assignment on the element (implemented in `STWElement.prototype.isVisible` in `stwElements/stwElement.js`). As soon as at least one session role matches a local assignment—even if that assignment is `false`—visibility resolution stops at that element and does **not** climb to parent elements for the session's other roles.
+
+Example:
+
+```text
+Page
+├── employee = true
+└── manager  = true
+
+Content (child of Page)
+└── employee = false   (manager is undefined)
+```
+
+Session:
+
+```text
+Roles = [employee, manager]
+```
+
+Result:
+
+```text
+Not Visible
+```
+
+Because `employee` matches a local rule on the Content (`employee = false`), resolution stops there and `manager = true` on the parent Page is never evaluated.
+
+**Authoring rule:** Whenever a child element narrows visibility by setting a broader role to `false`, it must also explicitly grant `true` to every narrower or more-privileged role that should still see that element (for example, `employee = false` and `manager = true` on the Content).
+
 ---
 
 ## Independent Visibility of Elements
@@ -312,10 +343,11 @@ Its principal characteristics are:
 - Portal, Area, Page, and Content are independently requestable resources.
 - Visibility may be determined locally or inherited from ancestor elements.
 - Multiple roles are evaluated using positive visibility aggregation.
+- Any local role match—including `false`—stops ancestor inheritance for the element; narrowing a child element requires explicitly granting `true` to any roles that must still see it.
 - A visible Page does not imply visible Content Elements.
 - A Content Element's WBLL `\s()` setting may suppress its output.
 - WBLL visibility settings do not override RBV.
 - Every Content request performs its own visibility resolution.
 - A visible Page may legitimately contain no visible Content Elements.
 
-See [Security](./Security) for role management.
+See [Security](./Security) for role management and [Role Design Guidelines](./Security#role-design-guidelines).
