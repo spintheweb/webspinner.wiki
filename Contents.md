@@ -33,6 +33,11 @@ In menus, an empty option and an option named `-` render as a separator line
 in modal or vertical menus. At the top level of a horizontal menu they provide
 a spacer.
 
+Articles and menus default to their enclosing page section's background color.
+A transparent section or a modal menu uses `Canvas`; a semitransparent section's
+color is composited over its ancestor background colors. Explicit article
+backgrounds, such as the error color, take precedence.
+
 At viewport widths of 1024px or less, default responsive menus switch to hamburger dropdowns, both
 side panels collapse, and breadcrumbs behave as `mode="none"`. The configured
 layouts and panel visibility return above 1024px. Open the hamburger and nested groups by clicking or using

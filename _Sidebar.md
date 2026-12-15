@@ -22,7 +22,7 @@
 - [Localization](WBOL#languages)
 - [WBLL guide](WBLL)
 - [WBLL overview](WBLL-Webbase-Layout-Language)
-- [WBLL parser](WBLL2)
+- [WBLL parser](WBLL#parser-and-rendering)
 - [WBPL placeholders](WBPL-Webbase-Placeholder-Language)
 
 ## Access and management

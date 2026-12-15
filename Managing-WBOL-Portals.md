@@ -56,6 +56,10 @@ collapse until content is added.
 The breadcrumb sidebar controls hide or show the respective portal panels.
 Inside the Studio preview, they affect only the preview, not Studio's panels.
 Breadcrumbs include these controls by default; `\s('mode="none"')` omits them.
+The current breadcrumb is text rather than a link; ancestor breadcrumbs remain links.
+Changing language in the Studio portal preview refreshes Studio in the selected
+language. Studio asks for confirmation if editors or files are open, because
+refreshing closes them and discards any unsaved changes.
 
 When AI is enabled, use the sparkles icon below Explorer to show or hide the
 assistant in the right panel without changing the selected activity.
@@ -151,6 +155,10 @@ syntax validation are not provided by the editor.
 - Open a node's actions with the three-dot icon beside its visibility icon.
   Use this menu to create areas, pages, and contents. LeadDeveloper and root
   can export, import, cut, copy, and paste elements.
+  In multilingual portals, the language badge identifies elements needing
+  language review. After checking all portal languages, select **Confirm
+  language review** from the node's actions. Read-only elements cannot be
+  confirmed until they are editable. Save the webbase to persist confirmation.
   Linked webbaselets are read-only until LeadDeveloper or root selects
   **Approve development** on the linked root. Approval is persistent and
   applies to all developers; nested links require their own approval.

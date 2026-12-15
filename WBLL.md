@@ -134,6 +134,16 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   formats are rejected. The field name and value may be omitted to use the
   current field.
 
+- **u('name[;saveas]')**
+  Renders a file picker. The field name defaults to the active field. `saveas`
+  is a WBPL-expanded path under `public`; if empty, the uploaded file keeps its
+  original filename at the public root. The field receives the saved URL path.
+  Add `\a('multiple')` to select several files. With multiple files and a
+  `saveas` path, Webspinner appends `_1`, `_2`, etc. before the extension; with
+  no `saveas`, it keeps each original filename. Multiple saved paths are
+  submitted as a JSON array in selection order. Existing files are overwritten.
+  The total selected file size is limited by `MAX_UPLOADSIZE` in MiB.
+
 - **\s(options)**  
   Sets content-level options.  
   Example options:  
@@ -200,6 +210,31 @@ This defines a "Price" column and formats the value as currency.
 
 - Include `collapsible` in `\s()` to make the caption toggle its content.
 - Use `nodata` to specify a message when rendering produces no output.
+
+---
+
+## Parser and rendering
+
+`STWLayout` in `stwComponents/stwWBLL.js` parses a layout and compiles it into
+an asynchronous JavaScript rendering function. The layout object retains the
+function and runs it with fields, placeholders, a session and a rendering
+context.
+
+A regular expression recognizes symbols, arguments, comments and field cursor
+movements. Whitespace outside arguments is ignored. The parser combines
+parameter and attribute symbols with the preceding symbol where applicable.
+An unrecognized non-whitespace character raises a `SyntaxError` with its
+location.
+
+Arguments use the `('...')` form; some symbols require arguments and others
+allow them to be omitted. `//` and `/* ... */` comments are ignored. `<` and
+`>` move the field cursor. The `j` symbol has special handling for escaped
+quotes in JavaScript arguments.
+
+The compiled function invokes WBLL symbol implementations with the current
+rendering context. Symbols can use [WBPL](./WBPL-Webbase-Placeholder-Language)
+values, produce HTML or scripts, set content options and construct actions.
+Tables render the layout in header, body and footer contexts.
 
 ---
 

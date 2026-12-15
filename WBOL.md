@@ -98,6 +98,19 @@ Localized properties use the selected language when available, then the
 default language, then the first available translation. WBOL API callers can
 request `fallback=false` when editing localized metadata.
 
+The element-level `verified` language-review flag defaults to `true`, including
+when the attribute is absent; the default does not imply a human review.
+In a multilingual portal, changing a localized name,
+slug, metadata, layout, or option name resets the owning element to unverified;
+automatic `modified` metadata updates do not. A developer can confirm coherence
+to set it back to `true`. This status is advisory and does not affect rendering.
+Studio saves the status with the webbase.
+
+Developers can confirm an editable element through
+`POST /wbol/:uuid/verify` with its current `modified` timestamp in the JSON
+body. A changed or locked element cannot be confirmed until it is reviewed
+again. Ordinary element PATCH requests cannot set `verified`.
+
 ## Example
 
 ```xml
