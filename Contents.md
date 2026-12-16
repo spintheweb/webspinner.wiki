@@ -48,7 +48,8 @@ Set `mode="vertical"` in a Menus content's WBLL `\s(...)` settings to display
 a vertical list at any viewport width. Set `mode="horizontal"` to keep it
 horizontal at all widths; the default is horizontal above 1024px.
 
-Modal and modeless content dialogs can be dragged by their heading.
+Modal and modeless content dialogs can be dragged by their heading. Captioned
+modal dialogs also have an expand/restore button beside the close icon.
 To open a modal Menu beside its trigger, capture `stwMenuPosition(event)` in
 the click handler and pass the result to `stwOpenModalMenu(resource, position)`.
 Keyboard activation uses the trigger's position. Menus are kept within the

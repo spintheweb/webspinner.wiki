@@ -39,6 +39,8 @@ file edited on disk since startup blocks saving until Webspinner restarts.
   form controls.
 - Opening Studio keeps the current portal URL in the preview; closing Studio
   returns to the page currently shown in the preview.
+- Opening Studio resets the session language to the portal's default language.
+  You can then change languages in the preview without a Studio refresh resetting it.
 - This integration allows developers to inspect and edit the portal directly within its runtime environment.
 
 ---
