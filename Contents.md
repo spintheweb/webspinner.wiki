@@ -9,6 +9,28 @@ as literal, whitespace-preserving text: HTML and XML are escaped, not rendered.
 Base64 responses are decoded before display. An API without a section remains
 endpoint-only; a sectioned shortcut to an API can display the response too.
 
+`Text` contents serve HTML fragments by default, or act as raw HTTP text
+resources without changing WBOL:
+
+- **Slug extension inference**: Known extensions (`.csv`, `.tsv`, `.txt`, `.xml`,
+  `.json`, `.md`, `.ics`, `.yaml`, `.yml`, `.css`, `.js`, `.mjs`, `.svg`) set
+  `Content-Type` automatically; unknown or versioned suffixes (such as
+  `release-2.0`) remain `text/html`.
+- **Leading `\s(...)` directive**: An optional leading `\s(...)` in `<layout>`
+  supports `mime` (or `contentType`), `disposition` (`attachment` or `inline`),
+  `filename`, `header`, and `footer` (WBPL-expanded and stripped before output).
+  Setting `filename` implies `attachment`; `disposition="attachment"` defaults
+  `filename` to the content's `slug`. Dynamic `mime` values containing `@`
+  reject `text/html`, `application/xhtml+xml`, and `image/svg+xml`.
+- **Empty-layout auto-serialization**: When `<layout>` has no body on a
+  resource `Text` content, connector records serialize automatically as JSON,
+  RFC 4180 CSV/TSV, or XML 1.0 (`<rows><row>...</row></rows>`, passing
+  single-column `value` raw XML through verbatim).
+- **Page display & downloads**: Non-HTML `Text` contents render escaped in
+  `<pre>` when displayed on a page over WebSocket. Form actions (such as
+  `stwfilter`) that receive `Content-Disposition: attachment` download the
+  fetched Blob directly in `stwClient.js` without re-executing the query.
+
 Studio's General tab shows the content properties used by the selected type.
 Script, Clientside, and Style hide connector, parameters, and command, and label
 the layout editor **Source**. API hides Layout. Shortcut and Error hide connector,

@@ -19,8 +19,11 @@ requests from Studio or another tab do not change that map during rendering.
 
 The current record supplies field values during rendering. `@@stwrows`
 contains the number of records returned by a content query. The login
-placeholders `@@stwlogin`, `@@stwloginname` and `@@stwloginid` are always
-defined, including for guests.
+placeholders `@@stwlogin`, `@@stwloginname`, `@@stwloginid` and `@@stwroles`
+(comma-separated effective role IDs) are always defined, including for guests. `@@stwnow` resolves in real time on lookup to the
+server-local ISO 8601 timestamp (`YYYY-MM-DDTHH:mm:ss` without trailing `Z`),
+lazily cached once per `WBPL` call; it is non-enumerable in the session map and
+can be overridden explicitly with `.set("@@stwnow", ...)`.
 
 ## Substitution
 
@@ -30,12 +33,15 @@ defined, including for guests.
 - Use `\@` for a literal `@`.
 - A placeholder enclosed in single or double quotes has occurrences of that
   quote doubled in its value. A quoted placeholder followed by `...` is split
-  on commas and each value is quoted separately.
+  on commas and each value is quoted separately; an unquoted `@list...`
+  expands trimmed comma-separated items without adding quotes.
+- A `[...]` group containing placeholders is evaluated before `{...}` groups
+  and is retained without brackets if at least one placeholder has a value. If
+  all are empty, the group and an adjacent word are removed. Groups without
+  placeholders are left unchanged.
 - A `{...}` group containing placeholders is retained without braces if at
-  least one has a value; otherwise it is removed.
-- A `[...]` group containing placeholders is retained without brackets if at
-  least one has a value. If all are empty, the group and an adjacent word are
-  removed. Groups without placeholders are left unchanged.
+  least one has a value; otherwise it is removed. Groups without placeholders
+  are left unchanged.
 
 For example, `WHERE [name = '@name']` removes `WHERE` when `@name` is empty.
 WBPL performs textual substitution, not parameterized SQL: developers must

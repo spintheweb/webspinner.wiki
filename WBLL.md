@@ -153,7 +153,9 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `nodata`: Message to display when there are no rows
   - `key`: Key field in the query of the content
   - `rows`: Maximum number of rows rendered by a Table or List
-  - `disabled` / `enabled`: When `disabled` is truthy (`disabled`, `disabled="true"`) or `enabled` is falsy (`enabled="false"`, `enabled="0"`), editable form and table contents render in read-only mode: `e` and `w` map to `f`, `m` maps to `f` with CR/LF rendered as `<br>`, `d`/`D`/`s`/`S` map to `n`, `c`/`C` and `r` render disabled controls, and `h`, `u`, and `b` are not rendered.
+  - `break`: Field name in a `Table` whose value change inserts a `<tr class="stwTableBreakRow">` grouping header row
+  - `disabled` / `enabled`: When `disabled` is truthy (`disabled`, `disabled="true"`) or `enabled` is falsy (`enabled="false"`, `enabled="0"`), editable form and table contents render in read-only mode: `e` and `w` map to `f`, `m` maps to `f` with CR/LF rendered as `<br>`, `d`/`D`/`s`/`S` map to `n`, `c`/`C` and `r` render disabled controls, and `h`, `u`, and `b` are not rendered. In non-table contents, downgraded fields (as well as `f` and `n` inside `l`/`L`) render inside `<output>` elements (with `class="stwMultiline"` for `m` and `aria-live="off"`). Both `enabled` and `visible` support `stwismember;role1,role2` and `stwisnotmember;role1,role2` expressions (`root` bypasses `stwismember`).
+  - `Text` resource options (`mime`, `disposition`, `filename`, `header`, `footer`) in a leading `\s(...)` control HTTP `Text` resource delivery.
 
 - **l('Label[;sortField][;footer]') / L('Label')**  
   Defines a form label outside a table (`l` sets `for="..."`, while `L` wraps the following input without `for`). In a table, `l` labels `<th>` cells in `<thead>` (with an optional sort field in argument 2), opens a `<td>` cell in `<tbody>`, and supplies `<td>` summary text in `<tfoot>` from argument 3.
@@ -181,7 +183,7 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   Declare chart axes (`format;label;unit`) in `Chart` contents; outside charts, `x('0..1')` renders a progress bar and `y`/`z` render text.
 
 - **\a('attribute="value"')**  
-  Adds an HTML attribute or style to the rendered element (e.g., `\a('style="text-align:right"')`).
+  Adds an HTML attribute or style to the rendered element (e.g., `\a('style="text-align:right"')`), merging `class` and `style` attributes. It can also be used standalone (wrapping in `<span>`) or chained onto `\A(...)` / `\n(...)`.
 
 Directives in WBLL are called **symbols** and come in two flavors:
 

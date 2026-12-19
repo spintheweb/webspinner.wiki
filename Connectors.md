@@ -7,7 +7,7 @@ commands and parameters can use WBPL placeholders.
 
 - The runtime loads connector definitions from the file specified by
   `CONNECTORS`, or `./.data/connectors.json` by default, at startup.
-- Root and LeadDeveloper can manage connector configurations; Node connectors are root-only. Developers can list available IDs and display names through `/wbol/connectors/names`.
+- Root and LeadDeveloper can manage connector configurations; Node and Filesystem (`file://`) connectors are root-only. Developers can list available IDs and display names through `/wbol/connectors/names`.
 - The special `json` connector provides inline JSON data without an entry in `connectors.json`.
 - The predefined `node` connector executes JavaScript without an entry in `connectors.json`; deployed execution requires `NODE_LAUNCHER`.
 - The built-in `wbol` connector accesses the WBOL API in-process using the current session.
@@ -18,7 +18,7 @@ Each connector entry in `connectors.json` follows this shape (fields vary by typ
 {
 	"id": "myApi",             // Unique, immutable ID used by contents
 	"name": "myApi",           // Editable display name
-	"type": "api",             // One of: api | mysql | postgres | mssql | mongodb | node | imap | smtp
+	"type": "api",             // One of: api | mysql | postgres | mssql | mongodb | node | fs | imap | smtp
 	"language": "text",        // Command language used by Studio; defaults to text
 	"host": "https://...",     // Base URL or hostname (by type)
 	"port": 443,                // Optional
@@ -203,6 +203,14 @@ resource path; choice controls use the untransformed response.
 - IMAP content queries list messages or retrieve a message; SMTP actions send plain-text email.
 - See [Mail connector setup](https://github.com/spintheweb/webspinner/blob/main/deployment/README.md#mail-connector-setup) for configuration and TLS requirements.
 
+7) fs (Read-only jailed filesystem)
+- connector: ID from `connectors.json` with a `file://` connection (for example `file:///mnt/rd-drawings`, `file:///C:/drawings`, or `file:////rd-server/drawings;extensions=.pdf,.dwg,.dxf,.step`).
+- security: root-only configuration; strictly read-only (`executeAction` is rejected). Relative query paths are jailed to the configured root via `realpath()` confinement (`..`, drive/UNC prefixes, and escaping symlinks are rejected with `403`). Optional `;extensions=...` restricts `list`, `stat`, and `read` to an allow-list.
+- command: JSON object whose string values support WBPL expansion:
+  - `{"action":"list","path":"","recursive":false,"limit":200}` — returns rows `{ name, path, type, ext, size, mtime, mime }`.
+  - `{"action":"stat","path":"@path"}` — returns a single entry row.
+  - `{"action":"read","path":"@path","disposition":"attachment","filename":""}` — returns a streaming record for `type="api"` contents (`200` full stream, `206` single byte-range, `416` unsatisfiable range, `Content-Disposition`, `Accept-Ranges: bytes`, `Cache-Control: private, no-store`). `inline` is forced to `attachment` for `text/html`, `application/xhtml+xml`, and `image/svg+xml`.
+
 ### CRUD considerations
 
 - Reads: json, api, SQL, MongoDB, Node, and IMAP can return rows suitable for layouts.
@@ -243,11 +251,6 @@ features. The command shapes and returned records have not been defined.
 	- Why: high-throughput event streaming, auditing, and analytics.
 	- Actions: produce, fetch last N, topic offsets.
 	- Rows: partition, offset, key, value, ts.
-
-- Filesystem
-	- Why: browse/export/import files, list logs, tail.
-	- Actions: list, read, write (guarded), stat, tail.
-	- Rows: path, size, mtime, type; read returns { path, content }.
 
 - S3-compatible object storage (S3/MinIO/Wasabi)
 	- Why: media and document storage; backups; exports.

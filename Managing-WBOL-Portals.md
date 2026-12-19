@@ -128,7 +128,10 @@ to keep changes in the form, or click **Cancel** / press **Escape** to
 discard them. Closing the modal does not save the form.
 For WBLL layouts, the editor highlights symbols, arguments, comments and
 placeholders. Press **Ctrl+Space** to suggest WBLL symbols; formatting and
-syntax validation are not provided by the editor.
+syntax validation are not provided by the editor. Studio displays WBLL layout
+destinations (`a`, `A`, `b`, `o`, `O`) as readable localized slug paths
+(`layoutRefs=slugs`) and normalizes them back to canonical UUIDs on save,
+warning if a path is unresolved or ambiguous.
 
 ### Webbase Explorer
 
