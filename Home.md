@@ -1,8 +1,9 @@
 # Spin the Web
 
-Spin the Web describes portals in a Webbase and serves them using Webspinner,
-a Node.js runtime. A Webbase organizes pages and contents, their visibility,
-localization, presentation and data connections.
+Spin the Web supports **systems orchestration through portals**. A declarative
+Webbase describes portal structure, visibility, localization, presentation,
+governance metadata, and connector bindings; Webspinner executes it as a
+Node.js runtime.
 
 - [WBOL](./WBOL) defines the Webbase and its elements in XML.
 - [WBLL](./WBLL) defines layouts for supported content types.
