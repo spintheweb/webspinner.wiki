@@ -41,6 +41,11 @@ Webspinner checks visibility before serving content; invisible content returns
 `204 No Content`. For a page request, Webspinner serves the page template. The
 client then uses a WebSocket to request and receive visible content updates.
 
+Within each element and page section, sibling contents sharing the same integer
+part of `sequence` (including `0` and unset sequences) form an exclusive group
+ordered numerically by `sequence`. Only the first RBV-visible content in each
+group is rendered; the remaining contents in that group are ignored.
+
 Menu, tab and accordion options support role-based visibility. Options without
 matching role assignments inherit from the containing content or parent menu
 option; referenced elements must also be visible.
