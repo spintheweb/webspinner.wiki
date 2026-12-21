@@ -11,7 +11,7 @@ content, and data bindings. Webspinner loads it into an element tree.
 - `content` defines a presentation, its section, and optionally a connector query.
   The `shortcut` content type refers to another element.
 
-Elements have a `uuid` and a localized `name`; each name's `text` specifies `xml:lang`, and elements with path segments (`area`, `webbaselet`, `page`, and `content`) also specify a URL `slug` (`webbase` has no `slug`). A `children` element contains nested elements.
+Elements have a `uuid` and a localized `name`; a name's `text` can specify `xml:lang`, and elements with path segments (`area`, `webbaselet`, `page`, and `content`) also specify a URL `slug` (`webbase` has no `slug`). Untagged text uses the webbase's default language. A `children` element contains nested elements.
 Every element can also include localized `metadata`: one JSON object per
 language, in a `text` element, describing the element for humans and agents,
 for example its purpose, technical notes or ownership. Webspinner manages the
@@ -87,24 +87,53 @@ metadata, CSS class, section, sequence, connector, query, parameters, layout,
 and content type. Localized values follow the session language and fallback rules.
 Errors are also logged on the server.
 
-## Languages
+## Languages and cultural variants
 
-The portal's `langs` attribute lists its supported languages; the first is
-`@@stwdefaultlanguage`. A new session selects the first supported language in
-the user's preferences, or the default if none match. `@@stwlanguage` holds the
-selected language, which a `Languages` content can change.
+The first entry in the webbase's `langs` attribute is its default authoring
+language (`@@stwdefaultlanguage`); the list also supplies Studio and the
+`Languages` content with language choices. Text can use BCP 47 `xml:lang` tags.
+An untagged value uses the webbase default, including in an included
+webbaselet; an explicitly tagged value retains its own language.
+Before changing the webbase default, explicitly tag any untagged source text
+and reload the webbase; this prevents a default change from silently
+reinterpreting existing content.
 
-Localized properties use the selected language when available, then the
-default language, then the first available translation. WBOL API callers can
-request `fallback=false` when editing localized metadata.
+The session's `@@stwlanguage` holds the requested language tag, including any
+region. A new session takes the first valid preference from `Accept-Language`,
+or the webbase default; a user's explicit language choice is retained.
+The WebSocket client can also supply its language preferences. A region
+describes the requested cultural variant, not the visitor's physical location.
 
-The element-level `verified` language-review flag defaults to `true`, including
-when the attribute is absent; the default does not imply a human review.
-In a multilingual portal, changing a localized name,
-slug, metadata, layout, or option name resets the owning element to unverified;
-automatic `modified` metadata updates do not. A developer can confirm coherence
-to set it back to `true`. This status is advisory and does not affect rendering.
-Studio saves the status with the webbase.
+For example, with an Italian-default webbase and a request for `ja-US`,
+Webspinner first selects an authored `ja-US` override, then the Italian US
+cultural source `it-US`, then a language-only `ja` override, then `it`. If
+none exists, it uses the first nonempty available source, including one in a
+webbaselet. An exact match does not require translation. Missing non-default
+layouts inherit the default layout; an explicitly empty default layout retains
+the content type's built-in default behavior.
+
+**Translation is not yet implemented.** The translation call currently returns
+the selected source unchanged, so a `ja-US` visitor may see Italian text.
+It does not contact a service or translate WBLL, HTML, scripts, metadata, or
+data. A future translator must preserve WBLL syntax, code, identifiers and
+placeholders, distinguish human-readable text from other values, and report
+failures while showing the source. It must not be treated as operational until
+those requirements are met.
+
+Studio supports authoring overrides in its configured `langs`. WBOL API callers
+can request `fallback=false` to inspect exact name, slug, metadata and layout
+values. Layout references are stored as UUIDs; Studio can display their
+localized slug paths while editing and converts them back on save. This does
+not preserve external bookmarks when a slug changes; no redirect history is
+created. Missing page navigations redirect to the homepage; missing static
+assets continue to return 404.
+
+The element-level `verified` flag defaults to `true`; this does not imply
+human review. When an authored translation override exists and its selected
+source changes, the element is marked unverified. Changes to a source with no
+authored translation override do not require language review. This flag is
+still element-wide: Studio does not yet identify individual stale overrides.
+It is advisory and does not affect rendering. Studio saves it with the webbase.
 
 Developers can confirm an editable element through
 `POST /wbol/:uuid/verify` with its current `modified` timestamp in the JSON
