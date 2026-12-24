@@ -151,6 +151,8 @@ external URLs are fetched and included as before. `O()` renders an HTML embed.
   - `header`: Content header text , i.e., `<header></header>`
   - `footer`: Content footer, i.e., `<footer></footer>` 
   - `nodata`: Message to display when there are no rows
+  - `style`: Inline CSS added as the `style` attribute of the content's `<article>`, e.g. `\s('style="max-width:40rem;margin:auto"')`. It is not applied to the `nodata` article, an empty value is ignored, and the value is HTML-escaped. It is not translatable text. Keep it for small tweaks and prefer STW CSS classes and theme variables.
+  - `expandable`: Adds an expand/restore icon to the heading of a `modal` or `modeless` dialog (`\s('caption="Details" expandable')`). It defaults to `false`, even for modals, and needs a `caption`. Dialogs are always closable (the close icon is always rendered), so there is no setting for it. `closable` applies only to `Tabs` and `Accordion` children.
   - `key`: Key field in the query of the content
   - `rows`: Maximum number of rows rendered by a Table or List
   - `break`: Field name in a `Table` whose value change inserts a `<tr class="stwTableBreakRow">` grouping header row
@@ -212,6 +214,9 @@ This defines a "Price" column and formats the value as currency.
 
 - Include `collapsible` in `\s()` to make the caption toggle its content.
 - Use `nodata` to specify a message when rendering produces no output.
+- `caption`, `header`, `footer` and `nodata` may contain HTML, which is rendered as authored (not escaped). `style` is the exception: its value is escaped as an attribute.
+- Use `style` to add inline CSS to the content `<article>` (e.g. `\s('style="max-width:40rem"')`).
+- Use `expandable` to let a modal or modeless dialog be expanded and restored; off unless set. All dialogs are closable.
 
 ---
 

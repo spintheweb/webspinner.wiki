@@ -32,14 +32,35 @@ resources without changing WBOL:
   fetched Blob directly in `stwClient.js` without re-executing the query.
 
 Studio's General tab shows the content properties used by the selected type.
-Script, Clientside, and Style hide connector, parameters, and command, and label
-the layout editor **Source**. API hides Layout. Shortcut and Error hide connector,
-parameters, command, and layout. Common fields remain available, and changing
-the type updates field visibility without clearing stored values.
+Resource hides connector, parameters, and command, and labels the layout editor
+**Source**. API hides Layout. Shortcut and Error hide connector, parameters,
+command, and layout. Common fields remain available, and changing the type
+updates field visibility without clearing stored values.
 
 Webspinner checks visibility before serving content; invisible content returns
 `204 No Content`. For a page request, Webspinner serves the page template. The
 client then uses a WebSocket to request and receive visible content updates.
+
+### Conventional resource bundles
+
+Any Portal, Area (including webbaselets), or Page may define unsectioned direct
+children with language-invariant slugs to attach styles, HTML templates,
+localized UI messages, and client scripts without hardcoding resource URLs:
+
+- `style.css` (`Resource`) — stylesheet loaded first
+- `templates.html` (`Resource`) — `<template id="...">` fragments mounted into
+  a hidden container (helper: `stwTemplate(id)`)
+- `messages.json` (`Resource`) — per-language JSON key/string catalog merged
+  outermost-to-innermost into `window.stwMessages` (helper: `stwMsg(key, params)`)
+- `script.js` (`Resource`) — script executed last, after styles, templates, and
+  messages are ready
+
+On page load (`HEAD`), `STWPage.resources()` walks the page's ancestor chain
+(respecting RBV and `inheritContents="false"`) and sends the visible bundle URLs
+in deterministic outermost-to-innermost order (`Portal -> outer Areas -> inner
+Areas -> Page`) in the `AUTH` message. `stwClient.js` loads the four phases in
+order before dispatching subsequent WebSocket content updates. `stwStudio.wbol`
+and `stwCommon.wbol` follow this convention directly.
 
 Within each element and page section, sibling contents sharing the same integer
 part of `sequence` (including `0` and unset sequences) form an exclusive group
@@ -76,7 +97,8 @@ a vertical list at any viewport width. Set `mode="horizontal"` to keep it
 horizontal at all widths; the default is horizontal above 1024px.
 
 Modal and modeless content dialogs can be dragged by their heading. Captioned
-modal dialogs also have an expand/restore button beside the close icon.
+dialogs always have a close icon. Add `expandable` to `\s()` (off by default)
+to also show an expand/restore button on a modal or modeless dialog.
 To open a modal Menu beside its trigger, capture `stwMenuPosition(event)` in
 the click handler and pass the result to `stwOpenModalMenu(resource, position)`.
 Keyboard activation uses the trigger's position. Menus are kept within the
